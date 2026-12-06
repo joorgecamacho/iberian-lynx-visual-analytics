@@ -261,7 +261,7 @@
     <!-- Layer Switcher -->
     <div class="layer-selector">
       <button class="layer-btn active" onclick="switchLayer('suit')">Suitability (RF %)</button>
-      <button class="layer-btn" onclick="switchLayer('shrub')">Shrub Cover (%)</button>
+      <button class="layer-btn" onclick="switchLayer('crops')">Crops &amp; Pasture (%)</button>
       <button class="layer-btn" onclick="switchLayer('shrub')">Shrub Cover (%)</button>
       <button class="layer-btn" onclick="switchLayer('hazard')">Roadkill Risk</button>
       <button class="layer-btn" onclick="switchLayer('presence')">Presences vs Absences</button>
@@ -400,8 +400,9 @@
 
       if (currentLayer === 'suit') {
         fill = getSuitColor(p.suit);
-      } else if (currentLayer === 'rabbit') {
-        fill = getRabbitColor(p.rabbit);
+      } else if (currentLayer === 'crops') {
+        const c = p.crops || 0;
+        fill = c >= 60 ? '#ca8a04' : c >= 40 ? '#eab308' : c >= 20 ? '#84cc16' : c >= 5 ? '#10b981' : '#475569';
       } else if (currentLayer === 'shrub') {
         fill = getShrubColor(p.shrub);
       } else if (currentLayer === 'hazard') {
@@ -435,8 +436,9 @@
 
       // Metrics
       const rEl = document.getElementById('valRabbit');
-      rEl.textContent = (p.crops !== undefined ? p.crops.toFixed(0) : 0) + '%';
-      rEl.style.color = p.rabbit >= 2.5 ? '#e5b384' : '#f87171';
+      const cropsVal = p.crops !== undefined ? p.crops : 0;
+      rEl.textContent = cropsVal.toFixed(0) + '%';
+      rEl.style.color = '#e5b384';
 
       document.getElementById('valShrub').textContent = p.shrub.toFixed(1) + '%';
       document.getElementById('valRoad').textContent = p.road.toFixed(1) + ' km';
@@ -447,15 +449,15 @@
       // Diagnostic
       let diag = '';
       if (p.presence === 1) {
-        diag = '<strong>Confirmed GBIF Presence (y=1):</strong> Recorded lynx occurrence (≥2005). Empirical prey density: ' + p.rabbit.toFixed(2) + '/ha; shrub cover: ' + p.shrub.toFixed(0) + '%.';
+        diag = '<strong>Confirmed GBIF Presence (y=1):</strong> Recorded lynx occurrence (≥2005). CORINE crops &amp; pasture: ' + cropsVal.toFixed(0) + '%; shrub cover: ' + p.shrub.toFixed(0) + '%.';
       } else if (p.hazard === 1) {
-        diag = '<strong>Roadkill Hazard Zone:</strong> High prey availability within 3.5 km of a major highway, elevating collision risk during dispersal without wildlife crossings.';
-      } else if (p.suit >= 75) {
-        diag = '<strong>High-Suitability Sanctuary (y=0):</strong> Uncolonized quadrant with high predicted suitability, strong prey capacity (' + p.rabbit.toFixed(2) + '/ha), and highway isolation.';
-      } else if (p.rabbit < 1.5) {
-        diag = '<strong>Prey Deficit:</strong> Estimated carrying capacity (' + p.rabbit.toFixed(2) + ' rabbits/ha) is below the empirical threshold required for territorial breeding.';
+        diag = '<strong>Road Proximity Alert:</strong> Quadrant within 3.5 km of a major highway (' + p.road.toFixed(1) + ' km), increasing traffic exposure during dispersal.';
+      } else if (p.suit >= 70) {
+        diag = '<strong>High-Suitability Quadrant (y=0):</strong> Uncolonized cell scoring ≥70% using strictly official CORINE 2018, Natural Earth, and Copernicus DEM layers.';
+      } else if (p.suit < 45) {
+        diag = '<strong>Low-Suitability Quadrant:</strong> Unfavorable combination of official land cover (shrub ' + p.shrub.toFixed(0) + '%, crops ' + cropsVal.toFixed(0) + '%), road distance, and terrain.';
       } else {
-        diag = '<strong>Marginal / Transitional Quadrant:</strong> Intermediate suitability; viable for dispersal movement but suboptimal for permanent breeding.';
+        diag = '<strong>Moderate-Suitability Quadrant:</strong> Intermediate Model A score (' + p.suit.toFixed(1) + '%); suitable for dispersal movement across official landscape layers.';
       }
       document.getElementById('diagBox').innerHTML = diag;
     }
@@ -518,14 +520,14 @@
           <div class="legend-bar"><div class="legend-color" style="background:#d97706"></div> 25–45% Marginal Dispersal</div>
           <div class="legend-bar"><div class="legend-color" style="background:#dc2626"></div> <25% Ecologically Incompatible</div>
         `;
-      } else if (currentLayer === 'rabbit') {
-        titleEl.textContent = 'Rabbit Carrying Capacity (rabbits/ha)';
+      } else if (currentLayer === 'crops') {
+        titleEl.textContent = 'CORINE Crops & Pasture Cover (%)';
         itemsEl.innerHTML = `
-          <div class="legend-bar"><div class="legend-color" style="background:#0284c7"></div> ≥3.5 Super-abundant</div>
-          <div class="legend-bar"><div class="legend-color" style="background:#e5b384"></div> 2.5–3.5 Viable (>2.5 Threshold)</div>
-          <div class="legend-bar"><div class="legend-color" style="background:#a855f7"></div> 1.8–2.5 Transition Boundary</div>
-          <div class="legend-bar"><div class="legend-color" style="background:#d946ef"></div> 1.0–1.8 Food Restricted</div>
-          <div class="legend-bar"><div class="legend-color" style="background:#e11d48"></div> <1.0 Trophic Void</div>
+          <div class="legend-bar"><div class="legend-color" style="background:#ca8a04"></div> ≥60% Agricultural / Pasture Mosaic</div>
+          <div class="legend-bar"><div class="legend-color" style="background:#eab308"></div> 40–60% Mixed Cropland</div>
+          <div class="legend-bar"><div class="legend-color" style="background:#84cc16"></div> 20–40% Moderate Mosaic</div>
+          <div class="legend-bar"><div class="legend-color" style="background:#10b981"></div> 5–20% Low Cropland</div>
+          <div class="legend-bar"><div class="legend-color" style="background:#475569"></div> &lt;5% Minimal Crops</div>
         `;
       } else if (currentLayer === 'shrub') {
         titleEl.textContent = 'Mediterranean Scrub Cover (%)';
