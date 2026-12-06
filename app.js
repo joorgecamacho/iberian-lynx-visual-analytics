@@ -1301,9 +1301,9 @@
         switchRankingSource('official');
       } else {
         bodyEl.innerHTML = `
-          <p>The model was trained on five environmental variables per 10×10 km quadrant (theoretical rabbit prey capacity, Mediterranean shrub cover, distance to major roads, distance to permanent water, and terrain slope), using a binary label: 1 if the quadrant has at least one confirmed lynx sighting since 2005, and 0 if not.</p>
-          <p>On held-out 50 km spatial blocks, the model separates suitable from unsuitable quadrants consistently (Test ROC-AUC = 0.8428; Spatial Block CV = 0.7956 ± 0.0541).</p>
-          <p>SHAP analysis shows that rabbit carrying capacity (0.129) and Mediterranean shrub cover (0.104) carry the largest predictive weight. However, because this prey index is a theoretical heuristic rather than an empirical rabbit count, a nationwide field rabbit census would make future predictions significantly stronger.</p>
+          <p><strong>Model B (+ Theoretical Rabbit Capacity):</strong> Trained on five variables per 10×10 km quadrant (theoretical rabbit carrying capacity, Mediterranean shrub cover, distance to major roads, distance to permanent water, and terrain slope) with a binary target (<code>1</code> = confirmed GBIF sighting since 2005; <code>0</code> = background cell).</p>
+          <p>On held-out quadrants, Model B reaches <strong>Test ROC-AUC = 0.8428</strong> (outperforming both the linear Logistic Regression baseline at <code>0.803</code> and the official-data-only Model A at <code>0.7802</code>) and <strong>0.7956 ± 0.0541</strong> under 50 km Spatial Block Cross-Validation.</p>
+          <p>TreeSHAP values confirm that theoretical rabbit capacity (<code>0.129</code>) and Mediterranean shrub cover (<code>0.104</code>) drive most of the model's decisions. Because <code>K_rabbit</code> is a theoretical heuristic index rather than an observed count, replacing it with a nationwide field rabbit census would make future predictions even stronger.</p>
         `;
         rocMeta.textContent = 'Test ROC-AUC = 0.8428 (Spatial Block CV: 0.7956)';
         rocImg.src = 'figures/acto4_curva_roc_en.png';
