@@ -3,8 +3,8 @@
 **Live application:** [https://iberian-lynx-odyssey.vercel.app](https://iberian-lynx-odyssey.vercel.app)
 
 **Author:** Jorge Camacho (NIA: 266986)  
-**Course:** Visual Analytics (4th Year, Computer Science & Data Engineering, UPF)  
-**Academic Year:** 2025/2026
+**Course:** Visual Analytics (4th Year, Computer Science, UPF)  
+**Academic Year:** 2026/2027
 
 ## Overview
 
@@ -27,17 +27,17 @@ This repository combines a 5-notebook reproducible data analysis pipeline, an in
    Examines non-natural mortality records (2008–2025; 214 deaths in 2024 and 273 in 2025, over 70% from vehicle collisions), charts the regional 2024–2025 roadkill breakdown (162 + 212 deaths reported by Autonomous Community), computes GBIF-to-highway KDE proximity, and overlays 1,014 modern GBIF occurrences (`>= 2005`) with 12 documented road corridors on an interactive GIS map.
 
 5. **[`05_predictive_modeling_and_explainable_ai.ipynb`](./notebooks/05_predictive_modeling_and_explainable_ai.ipynb)**  
-   Builds a 10×10 km ETRS89 spatial grid of 1,344 terrestrial quadrants across Spain (336 presence cells from GBIF `>= 2005` with uncertainty `<= 10 km`, and 1,008 background pseudo-absences) combining CORINE Land Cover 2018, Natural Earth 1:10m roads/water, Copernicus DEM, and the IREC-CSIC rabbit carrying-capacity index. Trains a 5-feature Random Forest (`Test ROC-AUC = 0.8428`, `Spatial Block CV = 0.7956 ± 0.0541`), computes TreeSHAP global and dependence explanations, generates the 1,344-cell interactive grid explorer, and scores uncolonized quadrants (`uncolonized_ranking.json` and `all_uncolonized_1008_scores.csv`).
+   Builds a 10×10 km ETRS89 spatial grid of 1,344 terrestrial quadrants across peninsular Spain (336 presence cells from GBIF `>= 2005` with uncertainty `<= 10 km`, and 1,008 background pseudo-absences) combining CORINE Land Cover 2018, Natural Earth 1:10m roads, CORINE class `5xx` water bodies, Copernicus DEM GLO-90, and a literature-informed theoretical rabbit carrying-capacity heuristic (with an automatic fallback to `data/processed/sdm_training_10km.csv` when the 2.9 GB `CLC2018_ES.gpkg` file is not present locally). Benchmarks **Model A** (100% official layers, 9 features; `Test ROC-AUC = 0.7802`, `Spatial Block CV = 0.7800 ± 0.0340`) against **Model B** (+ theoretical rabbit heuristic, 5 features; `Test ROC-AUC = 0.8428`, `Spatial Block CV = 0.7956 ± 0.0541`), computes TreeSHAP explanations for both models, generates the 1,344-cell interactive grid explorers, and exports uncolonized quadrant rankings (`uncolonized_ranking.json` and `uncolonized_ranking_official.json`).
 
 ## Web application and cloud inference
 
-- **Frontend:** [index.html](./index.html), [styles.css](./styles.css), and [app.js](./app.js), plus the 14 static and interactive figures in `figures/`.
+- **Frontend:** [index.html](./index.html), [styles.css](./styles.css), and [app.js](./app.js), plus the 18 static and interactive figures in `figures/` and an interactive Model A vs. Model B switcher.
 - **Live inference pipeline:** Slider changes in the scenario simulator send a `POST` request to `/api/cloud-predict`, which [vercel.json](./vercel.json) rewrites to the RiskOps AI gateway (`model_1796470990737`) running `model/lynx_random_forest_model.pkl` on AWS Lambda. Exact TreeSHAP values are precomputed for the seven benchmark presets.
 
 ## Repository structure
 
 ```text
-Proyecto final/
+iberian-lynx-visual-analytics/
 ├── README.md
 ├── index.html                  # Main web application
 ├── styles.css                  # Stylesheet and design tokens
@@ -47,10 +47,10 @@ Proyecto final/
 ├── data/
 │   ├── README.md               # Data catalog, row counts, and provenance
 │   ├── raw/                    # GBIF, DEM, Natural Earth, and MITECO PDFs
-│   └── processed/              # Cleaned CSVs and uncolonized_ranking.json
+│   └── processed/              # Cleaned CSVs and uncolonized_ranking*.json
 ├── bibliografia/
 │   └── README.md               # Peer-reviewed citations and local PDFs
-├── figures/                    # 14 PNG charts and interactive HTML maps used on the web
+├── figures/                    # 18 PNG charts and interactive HTML maps used on the web
 └── model/
     └── lynx_random_forest_model.pkl  # Final 5-feature Random Forest model
 ```
