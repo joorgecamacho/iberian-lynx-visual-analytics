@@ -246,20 +246,29 @@
         </div>
         <h2 class="section-title" data-editable="act5.title">Habitat Suitability Modeling: Evaluating Prey &amp; Landscape Predictors</h2>
         <p class="section-lead" data-editable="act5.lead">
-          A Random Forest model was trained to predict the suitability of each 10×10 km quadrant for Iberian lynx reintroduction.
+          Spain has no nationwide rabbit field census, even though prey abundance is the main limiting factor for Iberian lynxes. Below we compare what can be trained today using strictly 100% official datasets against adding a theoretical rabbit carrying-capacity heuristic.
         </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem;" role="group" aria-label="Select habitat suitability model">
+          <button type="button" class="tier-btn" id="btnModelOfficial" onclick="switchSdmModel('official', this)">
+            Model A · 100% Official Data Only (9 Features · AUC 0.780)
+          </button>
+          <button type="button" class="tier-btn active" id="btnModelHeuristic" onclick="switchSdmModel('heuristic', this)">
+            Model B · + Theoretical Rabbit Capacity (Heuristic · AUC 0.843)
+          </button>
+        </div>
       </div>
 
       <div class="split-grid">
-        <div class="story-prose" data-editable="act5.body">
+        <div class="story-prose" id="act5Body" data-editable="act5.body">
           <p>
-            The model was trained on five environmental variables per 10×10 km quadrant (rabbit prey capacity, Mediterranean shrub cover, distance to major roads, distance to permanent water, and terrain slope), using a binary label: 1 if the quadrant has at least one confirmed lynx sighting since 2005, and 0 if not.
+            The model was trained on five environmental variables per 10×10 km quadrant (theoretical rabbit prey capacity, Mediterranean shrub cover, distance to major roads, distance to permanent water, and terrain slope), using a binary label: 1 if the quadrant has at least one confirmed lynx sighting since 2005, and 0 if not.
           </p>
           <p>
-            On held-out 50 km spatial blocks, the model separates suitable from unsuitable quadrants consistently (ROC-AUC = 0.834; Spatial Block CV = 0.831), meaning lynx presence follows measurable habitat conditions.
+            On held-out 50 km spatial blocks, the model separates suitable from unsuitable quadrants consistently (Test ROC-AUC = 0.8428; Spatial Block CV = 0.7956 ± 0.0541).
           </p>
           <p>
-            SHAP (Shapley Additive exPlanations) analysis shows that predicting a suitable reintroduction quadrant depends first on rabbit prey capacity (0.129) and second on Mediterranean shrub cover (0.104). Even when terrain and cover look ideal, a quadrant with abundant rabbits supports lynxes far better than one without enough food.
+            SHAP analysis shows that rabbit carrying capacity (0.129) and Mediterranean shrub cover (0.104) carry the largest predictive weight. However, because this prey index is a theoretical heuristic rather than an empirical rabbit count, a nationwide field rabbit census would make future predictions significantly stronger.
           </p>
         </div>
 
@@ -267,17 +276,17 @@
           <div class="visual-card-header">
             <div>
               <span class="visual-card-title">Model Discriminative Performance (ROC-AUC)</span>
-              <span class="visual-card-meta">ROC-AUC = 0.834 (Spatial Block CV: 0.831)</span>
+              <span class="visual-card-meta" id="rocMeta">Test ROC-AUC = 0.8428 (Spatial Block CV: 0.7956)</span>
             </div>
-            <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_curva_roc_en.png', 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve displaying robust empirical ROC-AUC = 0.8335 (Spatial Block CV = 0.8306).')">
+            <button type="button" class="btn-expand" id="rocBtn" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_curva_roc_en.png', 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve for Model B (Test ROC-AUC = 0.8428, Spatial Block CV = 0.7956).')">
               <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
             </button>
           </div>
           <div class="visual-card-body">
-            <img loading="lazy" src="figures/acto4_curva_roc_en.png" alt="ROC-AUC Curve" onclick="openLightbox(this.src, 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve displaying robust empirical ROC-AUC = 0.8335 (Spatial Block CV = 0.8306).')">
+            <img loading="lazy" id="rocImg" src="figures/acto4_curva_roc_en.png" alt="ROC-AUC Curve" onclick="openLightbox(this.src, 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve.')">
           </div>
-          <div class="visual-card-footer">
-            Across held-out 50 km spatial blocks, the model separates suitable from unsuitable quadrants consistently (ROC-AUC = 0.834), showing that lynx presence tracks measurable prey and land-cover conditions.
+          <div class="visual-card-footer" id="rocFooter">
+            Across held-out 50 km spatial blocks, Model B achieves Test ROC-AUC = 0.8428 (Spatial Block CV = 0.7956), compared with 0.7802 using official CORINE/DEM/road layers alone.
           </div>
         </div>
       </div>
@@ -290,15 +299,15 @@
               <span class="visual-card-title">Global Feature Importance (Mean |SHAP|)</span>
               <span class="visual-card-meta">Random Forest Explanation</span>
             </div>
-            <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_shap_importance_bar_en.png', 'Global Feature Importance (Mean |SHAP|)', 'Ranked mean absolute SHAP values across ecological predictors.')">
+            <button type="button" class="btn-expand" id="shapBarBtn" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_shap_importance_bar_en.png', 'Global Feature Importance (Mean |SHAP|)', 'Ranked mean absolute SHAP values across ecological predictors.')">
               <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
             </button>
           </div>
           <div class="visual-card-body">
-            <img loading="lazy" src="figures/acto4_shap_importance_bar_en.png" alt="SHAP Importance Bar" onclick="openLightbox(this.src, 'Global Feature Importance (Mean |SHAP|)', 'Ranked mean absolute SHAP values across ecological predictors.')">
+            <img loading="lazy" id="shapBarImg" src="figures/acto4_shap_importance_bar_en.png" alt="SHAP Importance Bar" onclick="openLightbox(this.src, 'Global Feature Importance (Mean |SHAP|)', 'Ranked mean absolute SHAP values across ecological predictors.')">
           </div>
-          <div class="visual-card-footer">
-            Rabbit density and shrub cover account for over 65% of the model's predictive weight.
+          <div class="visual-card-footer" id="shapBarFooter">
+            Rabbit capacity and shrub cover account for over 65% of Model B's predictive weight.
           </div>
         </div>
 
@@ -308,31 +317,31 @@
               <span class="visual-card-title">SHAP Summary Beeswarm Plot</span>
               <span class="visual-card-meta">Directional Impact Distribution</span>
             </div>
-            <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_shap_beeswarm_en.png', 'SHAP Summary Beeswarm Plot', 'Distribution of directional impacts for individual samples.')">
+            <button type="button" class="btn-expand" id="shapBeeBtn" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_shap_beeswarm_en.png', 'SHAP Summary Beeswarm Plot', 'Distribution of directional impacts for individual samples.')">
               <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
             </button>
           </div>
           <div class="visual-card-body">
-            <img loading="lazy" src="figures/acto4_shap_beeswarm_en.png" alt="SHAP Beeswarm Plot" onclick="openLightbox(this.src, 'SHAP Summary Beeswarm Plot', 'Distribution of directional impacts for individual samples.')">
+            <img loading="lazy" id="shapBeeImg" src="figures/acto4_shap_beeswarm_en.png" alt="SHAP Beeswarm Plot" onclick="openLightbox(this.src, 'SHAP Summary Beeswarm Plot', 'Distribution of directional impacts for individual samples.')">
           </div>
-          <div class="visual-card-footer">
-            Higher rabbit density and scrub cover shift predictions positive (+SHAP), while road proximity and scarce prey push suitability negative.
+          <div class="visual-card-footer" id="shapBeeFooter">
+            Higher rabbit capacity and scrub cover shift predictions positive (+SHAP), while road proximity and scarce prey push suitability negative.
           </div>
         </div>
       </div>
 
-      <div class="visual-card" style="margin-top: 1.5rem;">
+      <div class="visual-card" id="shapDepCard" style="margin-top: 1.5rem;">
         <div class="visual-card-header">
           <div>
             <span class="visual-card-title">SHAP Dependence: Rabbit Prey Density &amp; Shrub Interaction</span>
             <span class="visual-card-meta">Marginal impact across prey density &amp; scrub cover</span>
           </div>
-          <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_shap_dependence_conejo_en.png', 'SHAP Dependence: Rabbit Prey Density &amp; Shrub Interaction', 'SHAP dependence plot showing marginal suitability shifting positive around ~1.8–2.0 rabbits/ha and plateauing at higher densities.')">
+          <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_shap_dependence_conejo_en.png', 'SHAP Dependence: Rabbit Prey Density &amp; Shrub Interaction', 'SHAP dependence plot showing marginal suitability shifting positive around ~1.7–1.8 rabbits/ha and plateauing at higher densities.')">
             <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
           </button>
         </div>
         <div class="visual-card-body">
-          <img loading="lazy" src="figures/acto4_shap_dependence_conejo_en.png" alt="SHAP Dependence Plot for Rabbits" onclick="openLightbox(this.src, 'SHAP Dependence: Rabbit Prey Density &amp; Shrub Interaction', 'SHAP dependence plot showing marginal suitability shifting positive around ~1.8–2.0 rabbits/ha and plateauing at higher densities.')">
+          <img loading="lazy" src="figures/acto4_shap_dependence_conejo_en.png" alt="SHAP Dependence Plot for Rabbits" onclick="openLightbox(this.src, 'SHAP Dependence: Rabbit Prey Density &amp; Shrub Interaction', 'SHAP dependence plot showing marginal suitability shifting positive around ~1.7–1.8 rabbits/ha and plateauing at higher densities.')">
         </div>
         <div class="visual-card-footer">
           <strong>Prey Threshold vs. Literature:</strong> Ecological studies typically place the minimum carrying capacity around 2.5 rabbits/ha. In this model, SHAP values already shift from negative to positive around 1.7–1.8 rabbits/ha before leveling off above 2.5–3.0 rabbits/ha.
@@ -343,18 +352,18 @@
       <div class="visual-card" style="margin-top: 2rem;">
         <div class="visual-card-header">
           <div>
-            <span class="visual-card-title">Interactive GIS Grid Explorer: 1,344 Terrestrial 10×10 km Quadrants</span>
-            <span class="visual-card-meta">Hover any grid cell to inspect empirical ecological carrying capacity, vegetation, and model prediction</span>
+            <span class="visual-card-title" id="sdmMapTitle">Interactive GIS Grid Explorer: 1,344 Terrestrial 10×10 km Quadrants (Model B)</span>
+            <span class="visual-card-meta">Hover any grid cell to inspect official land cover, terrain, and predicted suitability</span>
           </div>
-          <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="window.open('figures/acto4_mapa_interactivo_cuadriculas_sdm_en.html', '_blank')">
+          <button type="button" class="btn-expand" id="sdmMapBtn" aria-label="Expand figure fullscreen" onclick="window.open('figures/acto4_mapa_interactivo_cuadriculas_sdm_en.html', '_blank')">
             <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Open full map
           </button>
         </div>
         <div class="visual-card-body" style="padding: 0; height: 620px; overflow: hidden;">
-          <iframe loading="lazy" src="figures/acto4_mapa_interactivo_cuadriculas_sdm_en.html" style="width: 100%; height: 620px; border: none; display: block;" title="Interactive SDM Grid Map"></iframe>
+          <iframe loading="lazy" id="sdmMapFrame" src="figures/acto4_mapa_interactivo_cuadriculas_sdm_en.html" style="width: 100%; height: 620px; border: none; display: block;" title="Interactive SDM Grid Map"></iframe>
         </div>
-        <div class="visual-card-footer">
-          <strong>Interactive GIS Explorer:</strong> Peninsular Spain divided into 10×10 km ETRS89 quadrants (1,344 terrestrial cells). Hover over any cell to inspect its rabbit carrying capacity index, Corine scrub cover, distance to highways, terrain slope, and Random Forest predicted suitability. Use top buttons to switch color layers (Suitability %, Rabbit Capacity, Scrub Cover, Roadkill Sinks).
+        <div class="visual-card-footer" id="sdmMapFooter">
+          <strong>Interactive GIS Explorer:</strong> Peninsular Spain divided into 10×10 km quadrants (1,344 cells). Hover over any cell to inspect its variables and Random Forest suitability. Switch between Model A (100% official layers) and Model B (+ theoretical rabbit heuristic) using the model buttons above.
         </div>
       </div>
 
@@ -362,8 +371,8 @@
         
         <div class="finding-content">
           <h4>Explainable AI (XAI) Insight</h4>
-          <p data-editable="act5.takeaway">
-            Forest cover alone does not create lynx territory. Suitability depends jointly on woody scrub shelter and sufficient prey density (~1.8–2.0+ rabbits/ha in this 10×10 km model).
+          <p id="act5Takeaway" data-editable="act5.takeaway">
+            Using strictly official CORINE, Natural Earth, and DEM layers already reaches ROC-AUC = 0.7802. Adding the theoretical rabbit carrying-capacity heuristic raises ROC-AUC to 0.8428, showing how strongly prey availability would improve real-world predictions if a national rabbit field census were conducted.
           </p>
         </div>
       </div>
@@ -386,6 +395,13 @@
 
       <!-- INTERACTIVE UNCOLONIZED QUADRANTS DASHBOARD -->
       <div class="rank-dash" id="uncolonizedDashboard">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem; padding-bottom:0.9rem; border-bottom:1px solid var(--color-ash-border);">
+          <span style="font-size:0.84rem; font-weight:500; color:var(--color-ink-black);">Ranking Model Source:</span>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button type="button" class="tier-btn" id="rankBtnOfficial" onclick="switchRankingSource('official', this)">Model A · 100% Official Data (JSON)</button>
+            <button type="button" class="tier-btn active" id="rankBtnHeuristic" onclick="switchRankingSource('heuristic', this)">Model B · + Theoretical Rabbit Capacity</button>
+          </div>
+        </div>
         <div class="rank-controls">
           <div class="tier-pills" id="tierPills">
             <button class="tier-btn active" onclick="setTierFilter('all', this)">All quadrants</button>
@@ -921,11 +937,11 @@
             Raw citizen-science rabbit records in GBIF suffer from severe observer bias: suburban parks in Madrid or Valencia accumulate thousands of weekend sightings, while private hunting estates in Sierra Morena harbor millions of wild rabbits with almost zero uploaded records.
           </p>
           <p style="font-size: 0.9rem; color: var(--color-stone-gray); line-height: 1.6; margin-bottom: 0.85rem;">
-            Following the peer-reviewed <strong>IREC-CSIC</strong> carrying capacity framework, each 10×10 km quadrant is parameterized from its real CORINE vegetation mosaic (scrub + dehesa + crop ecotone), topographic slope optimum for warren excavation, summer hydrological proximity, and biogeographical gradient:
+            Because no nationwide rabbit field count exists, <code>densidad_conejo_indice</code> is a <strong>project-defined heuristic carrying-capacity index</strong> built on top of our official CORINE 2018 and Copernicus DEM layers. Each term encodes ecological drivers established in IREC-CSIC literature (Delibes-Mateos et al., 2008, 2010; Palomares et al., 2001; Calvete et al., 2004): the scrub/dehesa–crop ecotone (<code>M + D</code> vs <code>C</code>), gentle burrow-suitable slopes (<code>θ</code>), summer water proximity (<code>d_water</code>), urban penalty (<code>U</code>), and the Mediterranean gradient (<code>f_geo</code>):
           </p>
           <div style="background: var(--color-warm-mist); border: 1px solid var(--color-ash-border); border-radius: 10px; padding: 0.85rem 1rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--color-ink-black); line-height: 1.55;">
             K_rabbit = 0.6 + 2.4 · f_geo(lat, lon) · f_slope(θ)<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; + 1.2 · sin(π · (M + D) / 80) · (C / 60) · exp(-d_water / 25) + ε
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; + 1.2 · sin(π · (M + D) / 80) · (C / 60) · exp(-d_water / 25) · (1 - U / 10) + ε
           </div>
         </div>
 
@@ -953,7 +969,7 @@
         <ul style="font-size: 0.88rem; color: var(--color-stone-gray); line-height: 1.6; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.5rem;">
           <li><strong>Habitat Suitability vs. Live Census:</strong> Model presence labels (<code>y=1</code>) come from modern GBIF records (<code>year ≥ 2005</code>, precision <code>≤ 10 km</code>). Because some 2005–2010 atlas sightings reflect past dispersal, the Random Forest predicts <em>biophysical habitat suitability</em> rather than guaranteed live occupancy today. Exact MITECO radiotracking shapefiles are withheld by authorities to prevent poaching.</li>
           <li><strong>Temporal Coverage Across Sources (2023–2026):</strong> Official MITECO demographic censuses and non-natural mortality audits have been updated through the latest <strong>2024</strong> and <strong>2025</strong> ministerial PDFs (2,401 and 2,663 lynxes; 214 and 273 deaths), the OAPN captive-breeding studbook covers <strong>2010–2023</strong> (321 translocations), and open GBIF occurrences extend through <strong>2026</strong>.</li>
-          <li><strong>Theoretical Prey Index:</strong> No nationwide field count of wild rabbits exists across Spain; therefore, <code>densidad_conejo_indice</code> is a <strong>theoretical carrying-capacity index</strong> calibrated from IREC-CSIC ecological equations and CORINE/DEM layers, not a direct rabbit census.</li>
+          <li><strong>Theoretical Prey Index &amp; Model Comparison:</strong> No nationwide field count of wild rabbits exists across Spain; therefore, <code>densidad_conejo_indice</code> is a <strong>project-defined heuristic carrying-capacity index</strong> informed by IREC-CSIC ecological principles and CORINE/DEM layers, not an observed census. In Investigation 02, we explicitly compare Model A (100% official non-heuristic layers, Test ROC-AUC = 0.7802) against Model B (+ theoretical rabbit heuristic, Test ROC-AUC = 0.8428), noting that an empirical national rabbit census would improve predictions further.</li>
           <li><strong>Road &amp; Hydrology Scale:</strong> Highway distance measures Euclidean isolation from <strong>major arterial motorways and national roads</strong> (Natural Earth 1:10m), excluding local county roads; water distance measures proximity to permanent rivers and reservoirs ≥ 25 ha (CORINE class 5xx).</li>
         </ul>
       </div>

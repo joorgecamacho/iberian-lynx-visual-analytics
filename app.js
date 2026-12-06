@@ -897,5 +897,105 @@
       }).join('');
     }
 
+    let activeRankingMode = 'heuristic';
+    const RANKING_DATA_HEURISTIC = RANKING_DATA;
+    let RANKING_DATA_OFFICIAL = null;
+
+    async function switchRankingSource(mode, btnEl) {
+      activeRankingMode = mode;
+      const btnOff = document.getElementById('rankBtnOfficial');
+      const btnHeu = document.getElementById('rankBtnHeuristic');
+      if (btnOff) btnOff.classList.toggle('active', mode === 'official');
+      if (btnHeu) btnHeu.classList.toggle('active', mode === 'heuristic');
+
+      if (mode === 'official') {
+        if (!RANKING_DATA_OFFICIAL) {
+          try {
+            const resp = await fetch('data/processed/uncolonized_ranking_official.json');
+            if (resp.ok) RANKING_DATA_OFFICIAL = await resp.json();
+          } catch (e) {}
+        }
+        if (RANKING_DATA_OFFICIAL) {
+          RANKING_DATA = RANKING_DATA_OFFICIAL;
+        }
+      } else {
+        RANKING_DATA = RANKING_DATA_HEURISTIC;
+      }
+      renderRankingDashboard();
+    }
+
+    function switchSdmModel(mode, btnEl) {
+      const btnOff = document.getElementById('btnModelOfficial');
+      const btnHeu = document.getElementById('btnModelHeuristic');
+      if (btnOff) btnOff.classList.toggle('active', mode === 'official');
+      if (btnHeu) btnHeu.classList.toggle('active', mode === 'heuristic');
+
+      const bodyEl = document.getElementById('act5Body');
+      const rocMeta = document.getElementById('rocMeta');
+      const rocImg = document.getElementById('rocImg');
+      const rocBtn = document.getElementById('rocBtn');
+      const rocFooter = document.getElementById('rocFooter');
+      const shapBarImg = document.getElementById('shapBarImg');
+      const shapBarBtn = document.getElementById('shapBarBtn');
+      const shapBarFooter = document.getElementById('shapBarFooter');
+      const shapBeeImg = document.getElementById('shapBeeImg');
+      const shapBeeBtn = document.getElementById('shapBeeBtn');
+      const shapBeeFooter = document.getElementById('shapBeeFooter');
+      const shapDepCard = document.getElementById('shapDepCard');
+      const sdmMapTitle = document.getElementById('sdmMapTitle');
+      const sdmMapFrame = document.getElementById('sdmMapFrame');
+      const sdmMapBtn = document.getElementById('sdmMapBtn');
+      const sdmMapFooter = document.getElementById('sdmMapFooter');
+      const takeaway = document.getElementById('act5Takeaway');
+
+      if (mode === 'official') {
+        bodyEl.innerHTML = `
+          <p><strong>Model A (100% Official Data Only):</strong> Trained exclusively on the 9 non-heuristic layers directly extracted from CORINE Land Cover 2018 (scrub, dehesa, forest, crops, urban footprint, water distance), Natural Earth 1:10m (road distance), and Copernicus DEM (altitude, slope), with zero theoretical rabbit formula.</p>
+          <p>Across held-out 50 km spatial blocks, this strictly empirical baseline reaches <strong>Test ROC-AUC = 0.7802</strong> and <strong>Spatial Block CV = 0.7800 ± 0.0340</strong>.</p>
+          <p>TreeSHAP values show that crops/pasture mosaic (which indirectly tracks rabbit grazing habitat), forest/scrub cover, and water distance drive predictions, while demonstrating how much predictive power is left on the table without a national rabbit census.</p>
+        `;
+        rocMeta.textContent = 'Test ROC-AUC = 0.7802 (Spatial Block CV: 0.7800)';
+        rocImg.src = 'figures/acto4_curva_roc_official_en.png';
+        rocBtn.setAttribute('onclick', "openLightbox('figures/acto4_curva_roc_official_en.png', 'Model A ROC-AUC (100% Official Data)', '9-feature Random Forest trained strictly on CORINE, Natural Earth, and Copernicus DEM (Test ROC-AUC = 0.7802, Spatial CV = 0.7800).')");
+        rocFooter.textContent = 'Model A reaches Test ROC-AUC = 0.7802 (Spatial Block CV = 0.7800 ± 0.0340) using strictly official layers, without any theoretical prey heuristic.';
+        shapBarImg.src = 'figures/acto4_shap_importance_bar_official_en.png';
+        shapBarBtn.setAttribute('onclick', "openLightbox('figures/acto4_shap_importance_bar_official_en.png', 'Model A Global Feature Importance', 'Mean |SHAP| across the 9 official CORINE, Natural Earth, and DEM features.')");
+        shapBarFooter.textContent = 'Without a rabbit census, crops/pasture mosaic (indirect rabbit habitat), forest/scrub cover, and water proximity dominate Model A.';
+        shapBeeImg.src = 'figures/acto4_shap_beeswarm_official_en.png';
+        shapBeeBtn.setAttribute('onclick', "openLightbox('figures/acto4_shap_beeswarm_official_en.png', 'Model A SHAP Beeswarm Plot', 'Directional SHAP impacts across the 9 official features.')");
+        shapBeeFooter.textContent = 'Shows how official land-cover proportions and road/water distances shift suitability without any heuristic prey variable.';
+        if (shapDepCard) shapDepCard.style.display = 'none';
+        sdmMapTitle.textContent = 'Interactive GIS Grid Explorer: 1,344 Terrestrial 10×10 km Quadrants (Model A · Official Data)';
+        sdmMapFrame.src = 'figures/acto4_mapa_interactivo_cuadriculas_sdm_official_en.html';
+        sdmMapBtn.setAttribute('onclick', "window.open('figures/acto4_mapa_interactivo_cuadriculas_sdm_official_en.html', '_blank')");
+        sdmMapFooter.innerHTML = '<strong>Interactive GIS Explorer (Model A):</strong> Precomputed predictions from the 9-feature Random Forest trained strictly on official CORINE 2018, Natural Earth, and Copernicus DEM layers (no rabbit heuristic).';
+        takeaway.textContent = 'Strictly official datasets already predict lynx habitat reliably (Spatial CV = 0.7800), while showing why a national empirical rabbit field census would unlock even stronger territorial predictions.';
+        switchRankingSource('official');
+      } else {
+        bodyEl.innerHTML = `
+          <p>The model was trained on five environmental variables per 10×10 km quadrant (theoretical rabbit prey capacity, Mediterranean shrub cover, distance to major roads, distance to permanent water, and terrain slope), using a binary label: 1 if the quadrant has at least one confirmed lynx sighting since 2005, and 0 if not.</p>
+          <p>On held-out 50 km spatial blocks, the model separates suitable from unsuitable quadrants consistently (Test ROC-AUC = 0.8428; Spatial Block CV = 0.7956 ± 0.0541).</p>
+          <p>SHAP analysis shows that rabbit carrying capacity (0.129) and Mediterranean shrub cover (0.104) carry the largest predictive weight. However, because this prey index is a theoretical heuristic rather than an empirical rabbit count, a nationwide field rabbit census would make future predictions significantly stronger.</p>
+        `;
+        rocMeta.textContent = 'Test ROC-AUC = 0.8428 (Spatial Block CV: 0.7956)';
+        rocImg.src = 'figures/acto4_curva_roc_en.png';
+        rocBtn.setAttribute('onclick', "openLightbox('figures/acto4_curva_roc_en.png', 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve for Model B (Test ROC-AUC = 0.8428, Spatial Block CV = 0.7956).')");
+        rocFooter.textContent = 'Across held-out 50 km spatial blocks, Model B achieves Test ROC-AUC = 0.8428 (Spatial Block CV = 0.7956), compared with 0.7802 using official CORINE/DEM/road layers alone.';
+        shapBarImg.src = 'figures/acto4_shap_importance_bar_en.png';
+        shapBarBtn.setAttribute('onclick', "openLightbox('figures/acto4_shap_importance_bar_en.png', 'Global Feature Importance (Mean |SHAP|)', 'Ranked mean absolute SHAP values across ecological predictors.')");
+        shapBarFooter.textContent = "Rabbit capacity and shrub cover account for over 65% of Model B's predictive weight.";
+        shapBeeImg.src = 'figures/acto4_shap_beeswarm_en.png';
+        shapBeeBtn.setAttribute('onclick', "openLightbox('figures/acto4_shap_beeswarm_en.png', 'SHAP Summary Beeswarm Plot', 'Distribution of directional impacts for individual samples.')");
+        shapBeeFooter.textContent = 'Higher rabbit capacity and scrub cover shift predictions positive (+SHAP), while road proximity and scarce prey push suitability negative.';
+        if (shapDepCard) shapDepCard.style.display = 'block';
+        sdmMapTitle.textContent = 'Interactive GIS Grid Explorer: 1,344 Terrestrial 10×10 km Quadrants (Model B)';
+        sdmMapFrame.src = 'figures/acto4_mapa_interactivo_cuadriculas_sdm_en.html';
+        sdmMapBtn.setAttribute('onclick', "window.open('figures/acto4_mapa_interactivo_cuadriculas_sdm_en.html', '_blank')");
+        sdmMapFooter.innerHTML = '<strong>Interactive GIS Explorer:</strong> Peninsular Spain divided into 10×10 km quadrants (1,344 cells). Hover over any cell to inspect its variables and Random Forest suitability. Switch between Model A (100% official layers) and Model B (+ theoretical rabbit heuristic) using the model buttons above.';
+        takeaway.textContent = 'Using strictly official CORINE, Natural Earth, and DEM layers already reaches ROC-AUC = 0.7802. Adding the theoretical rabbit carrying-capacity heuristic raises ROC-AUC to 0.8428, showing how strongly prey availability would improve real-world predictions if a national rabbit field census were conducted.';
+        switchRankingSource('heuristic');
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => { renderRankingDashboard(); runSimulation(candidateRegions.abenojar.assessment, 'abenojar'); });
 
