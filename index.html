@@ -482,8 +482,18 @@
         </p>
       </div>
 
+      <div id="simOfficialNotice" class="visual-card" style="display: none; padding: 1.5rem; margin-bottom: 2rem; border-left: 3px solid var(--color-forest-deep);">
+        <h3 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--color-ink-black); margin-bottom: 0.4rem;">
+          Interactive Cloud Simulator Unavailable for Model A
+        </h3>
+        <p style="font-size: 0.9rem; color: var(--color-stone-gray); line-height: 1.55; margin-bottom: 0.9rem;">
+          Only Model B (+ theoretical rabbit capacity) is hosted for live inference on AWS Lambda. Model A predictions are served precomputed from static files above.
+        </p>
+        <button type="button" class="btn-ghost btn-sm" onclick="switchSdmModel('heuristic')">Switch back to Model B &amp; Simulator</button>
+      </div>
+
       <!-- INTERACTIVE PRESCRIPTIVE SIMULATOR SHELL -->
-      <div class="sim-shell">
+      <div class="sim-shell" id="simShell">
         <div class="sim-header-row">
           <div>
             <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--color-ink-black); margin-bottom: 0.25rem;">

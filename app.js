@@ -1229,18 +1229,25 @@
       const kpiRabLbl = document.getElementById('kpiRabbitLabel');
       const colRabHead = document.getElementById('colRabbitHead');
 
+      const simShell = document.getElementById('simShell');
+      const simNotice = document.getElementById('simOfficialNotice');
+
       if (mode === 'official') {
         RANKING_DATA = RANKING_DATA_OFFICIAL;
         if (sliderRab) { sliderRab.max = 80; sliderRab.step = 5; sliderRab.value = 0; }
         if (lblFilter) lblFilter.textContent = 'Min Crops %';
         if (kpiRabLbl) kpiRabLbl.textContent = 'Mean Crops & Pasture';
         if (colRabHead) colRabHead.textContent = 'Crops';
+        if (simShell) simShell.style.display = 'none';
+        if (simNotice) simNotice.style.display = 'block';
       } else {
         RANKING_DATA = RANKING_DATA_HEURISTIC;
         if (sliderRab) { sliderRab.max = 3.0; sliderRab.step = 0.2; sliderRab.value = 0; }
         if (lblFilter) lblFilter.textContent = 'Min Rabbit /ha';
         if (kpiRabLbl) kpiRabLbl.textContent = 'Mean Rabbit Capacity';
         if (colRabHead) colRabHead.textContent = 'Rabbit';
+        if (simShell) simShell.style.display = 'block';
+        if (simNotice) simNotice.style.display = 'none';
       }
       renderRankingDashboard();
     }
