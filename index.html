@@ -421,7 +421,7 @@
 
             <div class="rank-control-item">
               <div class="rank-control-label">
-                <span>Min Rabbit /ha</span>
+                <span id="lblFilterThird">Min Rabbit /ha</span>
                 <strong id="lblMinRabbit">0.0</strong>
               </div>
               <input type="range" id="filterMinRabbit" min="0" max="3.0" step="0.2" value="0" oninput="renderRankingDashboard()">
@@ -458,7 +458,7 @@
             <div class="rank-kpi-val" id="kpiMeanSuit">--%</div>
           </div>
           <div class="rank-kpi-box">
-            <div class="rank-kpi-label">Mean Rabbit Capacity</div>
+            <div class="rank-kpi-label" id="kpiRabbitLabel">Mean Rabbit Capacity</div>
             <div class="rank-kpi-val" id="kpiMeanRabbit">-- /ha</div>
           </div>
           <div class="rank-kpi-box">
@@ -471,7 +471,7 @@
           <span>Cell ID</span>
           <span>Region &amp; Ecological Role</span>
           <span>Predicted Suitability</span>
-          <span class="rank-num rank-hide-mobile">Rabbit</span>
+          <span class="rank-num rank-hide-mobile" id="colRabbitHead">Rabbit</span>
           <span class="rank-num rank-hide-mobile">Shrub</span>
           <span class="rank-num rank-hide-mobile">Highway</span>
           <span style="text-align:right;">Location</span>
