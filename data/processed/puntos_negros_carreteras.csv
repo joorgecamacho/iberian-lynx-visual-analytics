@@ -1,0 +1,13 @@
+carretera,tramo_pk,municipio,provincia,latitud,longitud,tipo_via,medidas_correctoras
+A-4,PK 305-318,Bailén - Andújar,Jaén,38.0725,-3.8821,Autovía,Vallado reforzado y paso subterráneo
+A-4,PK 295-304,Carboneros - Guarrizas,Jaén,38.214,-3.619,Autovía,Desbroce márgenes y pasos de fauna
+A-483,PK 14-27,Almonte - Matalascañas,Huelva,37.142,-6.531,Carretera Convencional,Radares de tramo y señales luminosas
+A-481,PK 3-12,Hinojos - Villamanrique,Huelva / Sevilla,37.265,-6.372,Carretera Convencional,Reducción de velocidad a 60 km/h
+N-420,PK 85-98,Cardeña - Montoro,Córdoba,38.161,-4.341,Carretera Nacional,Cerramiento y desbroce
+CM-410,PK 20-35,Mazarambroz - Sonseca,Toledo,39.691,-3.982,Carretera Autonómica,Pasos canadienses y vallado
+CM-4017,PK 10-25,San Pablo de los Montes,Toledo,39.521,-4.241,Carretera Autonómica,Cartelería preventiva
+EX-103,PK 35-50,Campanario - Llerena,Badajoz,38.542,-5.698,Carretera Autonómica,Pasos inferiores habilitados
+IP2 / N122,PK Mértola,Mértola - Serpa,Beja (Portugal),37.641,-7.671,Carretera Nacional,Señalización acústica/reflectores
+A-301,PK 5-18,La Carolina - Vilches,Jaén,38.225,-3.521,Carretera Convencional,Bandas sonoras
+CO-3103,PK 2-10,Pedro Abad - Adamuz,Córdoba,37.982,-4.498,Carretera Provincial,Señalización de peligro
+CR-5021,PK 15-28,Mestanza - Solana del Pino,Ciudad Real,38.561,-4.081,Carretera Provincial,Vallado perimetral

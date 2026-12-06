@@ -1,0 +1,10 @@
+data/raw/
+*.gpkg
+*.zip
+*.tar.gz
+*.pbf
+env/
+.env/
+__pycache__/
+.ipynb_checkpoints/
+bibliografia/

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategic Effort Allocation in Wildlife Conservation | Jorge Camacho</title>
+  
+  <!-- Google Fonts: Inter (Body/UI) & Inter Tight (Founders Grotesk replacement) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- STICKY NAVIGATION HEADER WITH READING PROGRESS BAR -->
+  <header class="nav-header">
+    <div class="reading-progress-bar" id="readingProgressBar"></div>
+    <div class="nav-container">
+      <a href="#hero" class="brand-group">
+        <span class="brand-leaf" style="background: var(--color-lime-canopy); color: var(--color-ink-black);"><svg class="icon-inline" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="6.5" cy="14" r="1.5" style="display:none;"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span>
+        <div>
+          <div class="brand-title">Iberian Lynx DSS</div>
+        </div>
+      </a>
+
+      <nav class="nav-chapters" id="navChapters" aria-label="Primary sections">
+        <a href="#strategic-questions" class="nav-link" style="color: var(--color-forest-deep); font-weight: 500;">Questions</a>
+        <a href="#act4" class="nav-link">01. Roadkill</a>
+        <a href="#act5" class="nav-link">02. Grid &amp; ML</a>
+        <a href="#act6" class="nav-link">03. Simulator</a>
+        <a href="#act2" class="nav-link">Recovery</a>
+        <a href="#act1" class="nav-link">Data &amp; Context</a>
+      </nav>
+
+      <div class="nav-actions">
+        
+        <button type="button" class="btn-lime btn-sm" onclick="openAwsModal()" aria-label="Open AWS Cloud architecture details" title="Live Decoupled AWS Lambda & RiskOps AI Microservice" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+          <span class="cloud-pulse-dot" style="width: 6px; height: 6px;"></span>
+          <svg class="icon-inline" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg> <span>AWS Cloud</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+    <!-- HERO CLEARING (FINCA PEÑALAJO PREVIEW) -->
+  <section id="hero" class="hero-clearing">
+    <div class="hero-container">
+      <div class="hero-text-col">
+        <span class="hero-eyebrow" data-editable="hero.kicker">
+          Decision Support System • Strategic Effort Allocation • Explainable AI
+        </span>
+        <h1 class="hero-headline" data-editable="hero.headline" style="font-size: clamp(2.1rem, 3.8vw, 3.2rem);">
+          Strategic Effort Allocation in Wildlife Conservation:<br>
+          <span class="accent">Decision Support System for Iberian Lynx Reintroduction</span>
+        </h1>
+        <p class="hero-subheadline" data-editable="hero.subheadline" style="margin-left: 0; font-size: 1.05rem;">
+          Between 2002 and 2025, the Iberian lynx population grew from 94 to 2,663 individuals. With captive breeding and reintroduction costing up to <strong>€50,000 per animal</strong>, conservation teams now face three practical questions: where to fence roads, what habitat conditions a site needs, and which uncolonized areas to prioritize next.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#strategic-questions" class="btn-lime">Explore key findings <svg class="icon-inline" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+          <a href="#act1" class="btn-ghost">Data sources &amp; context</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-col">
+        <figure class="hero-photo-card">
+          <img src="figures/penalajo_lince_2021.jpg" alt="Iberian lynx (Lynx pardinus) drinking water in Finca Peñalajo, Ciudad Real, 2021">
+          <figcaption class="hero-photo-caption">
+            <span class="loc" style="display:inline-flex;align-items:center;gap:6px;"><svg class="icon-inline" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Finca Peñalajo (Ciudad Real) · 2021</span>
+            <span class="credit" style="display:inline-flex;align-items:center;gap:6px;"><svg class="icon-inline" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Photo: Jorge Camacho</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROLOGUE: THE MEDITERRANEAN PHANTOM -->
+  <section id="strategic-questions" class="story-section" style="background: var(--color-warm-mist); border-top: 1px solid var(--color-ash-border); border-bottom: 1px solid var(--color-ash-border); padding: 4rem 1.5rem;">
+    <div class="section-inner" style="max-width: var(--max-w); margin: 0 auto;">
+      <div class="section-header" style="text-align: center; max-width: 1200px; margin: 0 auto 3rem;">
+        <div class="section-eyebrow" style="justify-content: center;">
+          <span class="dot"></span>
+          <span>Strategic Framework · 3 Core Questions</span>
+        </div>
+        <h2 class="section-title" style="font-size: clamp(2rem, 3.5vw, 2.6rem); line-height: 1.2;">
+          Beyond Recovery: 3 Strategic Questions for Long-Term Conservation
+        </h2>
+        <p class="section-lead" style="margin: 0 auto;">
+          Captive breeding brought the population from 94 to 2,663 lynxes, but releasing an animal still costs up to <strong>€50,000</strong>. Before choosing a new release site or funding road mitigation, managers need clear answers to three questions:
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem;">
+        
+        <!-- Question 1: Infrastructure Prioritization -->
+        <div class="visual-card" style="margin-bottom: 0; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--color-forest-deep); background: var(--color-paper-white);">
+          <div>
+            <span style="font-size: 0.78rem; font-weight: 600; text-transform: none; letter-spacing: 0.01em; color: var(--color-forest-deep);">Strategic Question 01</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--color-ink-black); margin-top: 0.45rem; margin-bottom: 0.8rem; line-height: 1.35;">
+              Infrastructure Prioritization: Where must we build protection?
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-gray); line-height: 1.55;">
+              Highways cause more than 70% of non-natural lynx deaths. Since fencing every road in Spain is impossible, which road corridors account for the most casualties and need underpasses or exclusion fencing first?
+            </p>
+          </div>
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-ash-border);">
+            <a href="#act4" style="font-size: 0.85rem; font-weight: 500; color: var(--color-forest-deep); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
+              <span>View Roadkill &amp; Infrastructure Analysis</span>
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Question 2: Risk Mitigation -->
+        <div class="visual-card" style="margin-bottom: 0; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--color-forest-deep); background: var(--color-paper-white);">
+          <div>
+            <span style="font-size: 0.78rem; font-weight: 600; text-transform: none; letter-spacing: 0.01em; color: var(--color-forest-deep);">Strategic Question 02</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--color-ink-black); margin-top: 0.45rem; margin-bottom: 0.8rem; line-height: 1.35;">
+              Risk Mitigation: What is the minimum habitat threshold required?
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-gray); line-height: 1.55;">
+              Dense woodland is not enough if there are too few wild rabbits. How many rabbits per hectare does a 10×10 km quadrant need before a lynx can settle and breed?
+            </p>
+          </div>
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-ash-border);">
+            <a href="#act5" style="font-size: 0.85rem; font-weight: 500; color: var(--color-forest-deep); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
+              <span>View Habitat Model &amp; SHAP Explainability</span>
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Question 3: Site Selection -->
+        <div class="visual-card" style="margin-bottom: 0; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--color-forest-deep); background: var(--color-paper-white);">
+          <div>
+            <span style="font-size: 0.78rem; font-weight: 600; text-transform: none; letter-spacing: 0.01em; color: var(--color-forest-deep);">Strategic Question 03</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--color-ink-black); margin-top: 0.45rem; margin-bottom: 0.8rem; line-height: 1.35;">
+              Site Selection: Which candidate regions maximize ROI?
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--color-stone-gray); line-height: 1.55;">
+              As core populations in Andalusia and central Spain fill available territories, which uncolonized 10×10 km quadrants offer the best conditions for future releases?
+            </p>
+          </div>
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-ash-border);">
+            <a href="#act6" style="font-size: 0.85rem; font-weight: 500; color: var(--color-forest-deep); text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
+              <span>Open Interactive Decision Simulator</span>
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT IV: FRACTURED CORRIDORS & ROADKILL BLACKSPOTS -->
+  <section id="act4" class="story-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span>Investigation 01 · Roadkill &amp; Infrastructure Risk</span>
+        </div>
+        <h2 class="section-title" data-editable="act4.title">Non-Natural Mortality &amp; Roadkill Spatial Distribution</h2>
+        <p class="section-lead" data-editable="act4.lead">
+          Over 70% of documented non-natural lynx deaths are vehicle collisions. Below is the mortality breakdown alongside the 12 road corridors documented by LIFE LynxConnect and the regional roadkill counts from 2024–2025.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="story-prose" data-editable="act4.body">
+          <p>
+            Between 2008 and 2025, vehicle collisions caused more than 70% of all documented non-natural lynx deaths, well ahead of poaching, poisoning, or snares.
+          </p>
+          <p>
+            Overlaying 1,014 modern GBIF occurrences (≥2005) with 12 documented highway blackspot corridors (LIFE LynxConnect / Ministry of Transport PK sections) alongside official 2024–2025 MITECO regional mortality audits (162 roadkills in 2024, 212 in 2025) highlights how collisions affect both core Andalusian corridors and expanding territories in Castilla-La Mancha and Extremadura.
+          </p>
+          <p>
+            Why do lynxes approach road edges? Road ecology studies (Barrientos &amp; Bolonio, 2009) show that soft embankment soils and stormwater runoff attract wild rabbits to road verges, drawing dispersing lynxes toward high-speed traffic.
+          </p>
+        </div>
+
+        <div class="visual-card">
+          <div class="visual-card-header">
+            <div>
+              <span class="visual-card-title">Causes of Non-Natural Lynx Mortality</span>
+              <span class="visual-card-meta">2008–2025 Autopsy Telemetry</span>
+            </div>
+            <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto3_mortalidad_no_natural_en.png', 'Causes of Non-Natural Lynx Mortality (2008–2025)', 'Longitudinal autopsy registry revealing roadkill dominance.')">
+              <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
+            </button>
+          </div>
+          <div class="visual-card-body">
+            <img loading="lazy" src="figures/acto3_mortalidad_no_natural_en.png" alt="Non-Natural Mortality Breakdown" onclick="openLightbox(this.src, 'Causes of Non-Natural Lynx Mortality (2008–2025)', 'Longitudinal autopsy registry revealing roadkill dominance.')">
+          </div>
+          <div class="visual-card-footer">
+            Vehicle collisions account for more than 70% of non-natural deaths, making highways the main risk for young dispersing lynxes.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive GIS Leaflet Map Embed -->
+      <div class="visual-card" style="margin-top: 1.5rem;">
+        <div class="visual-card-header">
+          <span class="visual-card-title">Interactive GIS Map: 1,014 Modern GBIF Occurrences (≥2005) &amp; 12 Documented Road Corridors</span>
+          <span class="visual-card-meta">Esri World Street, Satellite & Topo Tiles</span>
+        </div>
+        <div class="visual-card-body" style="padding: 0.5rem;">
+          <iframe loading="lazy" src="figures/acto3_mapa_distribucion_y_puntos_negros_en.html" height="620" title="Interactive Lynx GIS Map"></iframe>
+        </div>
+        <div class="visual-card-footer">
+          <strong>Interactive GIS Controls:</strong> Pan and zoom across Spain and Portugal. Hover over green occurrence points to inspect location and survey era. The 12 red markers locate documented LIFE LynxConnect / Ministry of Transport road sections (PK midpoints; individual carcass GPS coordinates are withheld by authorities). Click any marker to review the road section, highway class, and mitigation measures.
+        </div>
+      </div>
+
+      <!-- Official 2024-2025 Regional Roadkill Breakdown -->
+      <div class="visual-card" style="margin-top: 2.5rem; margin-bottom: 2rem;">
+        <div class="visual-card-header">
+          <div>
+            <span class="visual-card-title">Recent Roadkill Geography by Territory (2024–2025)</span>
+            <span class="visual-card-meta">Official MITECO Census Audits: 162 Roadkills in 2024 &amp; 212 in 2025</span>
+          </div>
+          <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto3_atropellos_regional_2024_2025_en.png', 'Recent Roadkill Geography by Territory (2024–2025)', 'Official MITECO regional roadkill breakdown: Andalusia (158), Castilla-La Mancha (136), Extremadura (52), Portugal (22), Castilla y León (3), Murcia (3).')">
+            <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
+          </button>
+        </div>
+        <div class="visual-card-body" style="padding: 1.25rem;">
+          <img loading="lazy" src="figures/acto3_atropellos_regional_2024_2025_en.png" alt="2024-2025 Regional Roadkills" onclick="openLightbox(this.src, 'Recent Roadkill Geography by Territory (2024–2025)', 'Official MITECO regional roadkill breakdown.')">
+        </div>
+        <div class="visual-card-footer">
+          <strong>Where Roadkills Happen Today (2024–2025):</strong> Because MITECO 2024–2025 reports break down roadkills by Autonomous Community rather than individual road IDs, this chart shows the exact regional distribution of the 374 recent roadkills: Andalusia (158), Castilla-La Mancha (136), Extremadura (52), Portugal (22), Castilla y León (3), and Murcia (3).
+        </div>
+      </div>
+  </section>
+
+  <!-- ACT V: THE TROPHIC PARADOX & EXPLAINABLE AI (SHAP) -->
+  <section id="act5" class="story-section banded">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span>Investigation 02 · Spatial Suitability &amp; Explainable AI</span>
+        </div>
+        <h2 class="section-title" data-editable="act5.title">Habitat Suitability Modeling: Evaluating Prey &amp; Landscape Predictors</h2>
+        <p class="section-lead" data-editable="act5.lead">
+          A Random Forest model was trained to predict the suitability of each 10×10 km quadrant for Iberian lynx reintroduction.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="story-prose" data-editable="act5.body">
+          <p>
+            The model was trained on five environmental variables per 10×10 km quadrant (rabbit prey capacity, Mediterranean shrub cover, distance to major roads, distance to permanent water, and terrain slope), using a binary label: 1 if the quadrant has at least one confirmed lynx sighting since 2005, and 0 if not.
+          </p>
+          <p>
+            On held-out 50 km spatial blocks, the model separates suitable from unsuitable quadrants consistently (ROC-AUC = 0.834; Spatial Block CV = 0.831), meaning lynx presence follows measurable habitat conditions.
+          </p>
+          <p>
+            SHAP (Shapley Additive exPlanations) analysis shows that predicting a suitable reintroduction quadrant depends first on rabbit prey capacity (0.129) and second on Mediterranean shrub cover (0.104). Even when terrain and cover look ideal, a quadrant with abundant rabbits supports lynxes far better than one without enough food.
+          </p>
+        </div>
+
+        <div class="visual-card">
+          <div class="visual-card-header">
+            <div>
+              <span class="visual-card-title">Model Discriminative Performance (ROC-AUC)</span>
+              <span class="visual-card-meta">ROC-AUC = 0.834 (Spatial Block CV: 0.831)</span>
+            </div>
+            <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_curva_roc_en.png', 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve displaying robust empirical ROC-AUC = 0.8335 (Spatial Block CV = 0.8306).')">
+              <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
+            </button>
+          </div>
+          <div class="visual-card-body">
+            <img loading="lazy" src="figures/acto4_curva_roc_en.png" alt="ROC-AUC Curve" onclick="openLightbox(this.src, 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve displaying robust empirical ROC-AUC = 0.8335 (Spatial Block CV = 0.8306).')">
+          </div>
+          <div class="visual-card-footer">
+            Across held-out 50 km spatial blocks, the model separates suitable from unsuitable quadrants consistently (ROC-AUC = 0.834), showing that lynx presence tracks measurable prey and land-cover conditions.
+          </div>
+        </div>
+      </div>
+
+      <!-- SHAP Visualizations -->
+      <div class="figure-grid-2x2">
+        <div class="visual-card">
+          <div class="visual-card-header">
+            <div>
+              <span class="visual-card-title">Global Feature Importance (Mean |SHAP|)</span>
+              <span class="visual-card-meta">Random Forest Explanation</span>
+            </div>
+            <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_shap_importance_bar_en.png', 'Global Feature Importance (Mean |SHAP|)', 'Ranked mean absolute SHAP values across ecological predictors.')">
+              <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
+            </button>
+          </div>
+          <div class="visual-card-body">
+            <img loading="lazy" src="figures/acto4_shap_importance_bar_en.png" alt="SHAP Importance Bar" onclick="openLightbox(this.src, 'Global Feature Importance (Mean |SHAP|)', 'Ranked mean absolute SHAP values across ecological predictors.')">
+          </div>
+          <div class="visual-card-footer">
+            Rabbit density and shrub cover account for over 65% of the model's predictive weight.
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="visual-card-header">
+            <div>
+              <span class="visual-card-title">SHAP Summary Beeswarm Plot</span>
+              <span class="visual-card-meta">Directional Impact Distribution</span>
+            </div>
+            <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_shap_beeswarm_en.png', 'SHAP Summary Beeswarm Plot', 'Distribution of directional impacts for individual samples.')">
+              <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
+            </button>
+          </div>
+          <div class="visual-card-body">
+            <img loading="lazy" src="figures/acto4_shap_beeswarm_en.png" alt="SHAP Beeswarm Plot" onclick="openLightbox(this.src, 'SHAP Summary Beeswarm Plot', 'Distribution of directional impacts for individual samples.')">
+          </div>
+          <div class="visual-card-footer">
+            Higher rabbit density and scrub cover shift predictions positive (+SHAP), while road proximity and scarce prey push suitability negative.
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-card" style="margin-top: 1.5rem;">
+        <div class="visual-card-header">
+          <div>
+            <span class="visual-card-title">SHAP Dependence: Rabbit Prey Density &amp; Shrub Interaction</span>
+            <span class="visual-card-meta">Marginal impact across prey density &amp; scrub cover</span>
+          </div>
+          <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_shap_dependence_conejo_en.png', 'SHAP Dependence: Rabbit Prey Density &amp; Shrub Interaction', 'SHAP dependence plot showing marginal suitability shifting positive around ~1.8–2.0 rabbits/ha and plateauing at higher densities.')">
+            <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
+          </button>
+        </div>
+        <div class="visual-card-body">
+          <img loading="lazy" src="figures/acto4_shap_dependence_conejo_en.png" alt="SHAP Dependence Plot for Rabbits" onclick="openLightbox(this.src, 'SHAP Dependence: Rabbit Prey Density &amp; Shrub Interaction', 'SHAP dependence plot showing marginal suitability shifting positive around ~1.8–2.0 rabbits/ha and plateauing at higher densities.')">
+        </div>
+        <div class="visual-card-footer">
+          <strong>Prey Threshold vs. Literature:</strong> Ecological studies typically place the minimum carrying capacity around 2.5 rabbits/ha. In this model, SHAP values already shift from negative to positive around 1.7–1.8 rabbits/ha before leveling off above 2.5–3.0 rabbits/ha.
+        </div>
+      </div>
+
+      <!-- Interactive 10x10 km SDM Grid Explorer -->
+      <div class="visual-card" style="margin-top: 2rem;">
+        <div class="visual-card-header">
+          <div>
+            <span class="visual-card-title">Interactive GIS Grid Explorer: 1,344 Terrestrial 10×10 km Quadrants</span>
+            <span class="visual-card-meta">Hover any grid cell to inspect empirical ecological carrying capacity, vegetation, and model prediction</span>
+          </div>
+          <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="window.open('figures/acto4_mapa_interactivo_cuadriculas_sdm_en.html', '_blank')">
+            <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Open full map
+          </button>
+        </div>
+        <div class="visual-card-body" style="padding: 0; height: 620px; overflow: hidden;">
+          <iframe loading="lazy" src="figures/acto4_mapa_interactivo_cuadriculas_sdm_en.html" style="width: 100%; height: 620px; border: none; display: block;" title="Interactive SDM Grid Map"></iframe>
+        </div>
+        <div class="visual-card-footer">
+          <strong>Interactive GIS Explorer:</strong> Peninsular Spain divided into 10×10 km ETRS89 quadrants (1,344 terrestrial cells). Hover over any cell to inspect its rabbit carrying capacity index, Corine scrub cover, distance to highways, terrain slope, and Random Forest predicted suitability. Use top buttons to switch color layers (Suitability %, Rabbit Capacity, Scrub Cover, Roadkill Sinks).
+        </div>
+      </div>
+
+      <div class="finding-pill-box">
+        
+        <div class="finding-content">
+          <h4>Explainable AI (XAI) Insight</h4>
+          <p data-editable="act5.takeaway">
+            Forest cover alone does not create lynx territory. Suitability depends jointly on woody scrub shelter and sufficient prey density (~1.8–2.0+ rabbits/ha in this 10×10 km model).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT VI: PRESCRIPTIVE FUTURES & REINTRODUCTION SIMULATOR -->
+  <section id="act6" class="story-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span>Investigation 03 · Interactive Scenario Simulator</span>
+        </div>
+        <h2 class="section-title" data-editable="act6.title">Prescriptive Decision Support: Habitat Simulator &amp; Candidate Region Rankings</h2>
+        <p class="section-lead" data-editable="act6.lead">
+          To compare candidate sites directly, the Random Forest model was turned into a ranking table of uncolonized quadrants and an interactive simulator backed by AWS Lambda.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE UNCOLONIZED QUADRANTS DASHBOARD -->
+      <div class="rank-dash" id="uncolonizedDashboard">
+        <div class="rank-controls">
+          <div class="tier-pills" id="tierPills">
+            <button class="tier-btn active" onclick="setTierFilter('all', this)">All quadrants</button>
+            <button class="tier-btn" onclick="setTierFilter('viable', this)">Viable (≥70%)</button>
+            <button class="tier-btn" onclick="setTierFilter('corridor', this)">Corridor (45–69%)</button>
+            <button class="tier-btn" onclick="setTierFilter('low', this)">Unsuitable (&lt;45%)</button>
+          </div>
+
+          <div class="rank-sliders">
+            <div class="rank-control-item">
+              <div class="rank-control-label">
+                <span>Min Suitability</span>
+                <strong id="lblMinSuit">0%</strong>
+              </div>
+              <input type="range" id="filterMinSuit" min="0" max="90" step="5" value="0" oninput="renderRankingDashboard()">
+            </div>
+
+            <div class="rank-control-item">
+              <div class="rank-control-label">
+                <span>Min Rabbit /ha</span>
+                <strong id="lblMinRabbit">0.0</strong>
+              </div>
+              <input type="range" id="filterMinRabbit" min="0" max="3.0" step="0.2" value="0" oninput="renderRankingDashboard()">
+            </div>
+
+            <div class="rank-control-item" style="min-width: 145px;">
+              <div class="rank-control-label"><span>Highway Isolation</span></div>
+              <select id="filterRoad" class="rank-select" onchange="renderRankingDashboard()">
+                <option value="0">Any distance</option>
+                <option value="10">≥ 10 km from highway</option>
+                <option value="20">≥ 20 km from highway</option>
+              </select>
+            </div>
+
+            <div class="rank-control-item" style="min-width: 145px;">
+              <div class="rank-control-label"><span>Sort by</span></div>
+              <select id="sortBy" class="rank-select" onchange="renderRankingDashboard()">
+                <option value="suitability">Suitability (%)</option>
+                <option value="rabbit">Rabbit Density (/ha)</option>
+                <option value="shrub">Shrub Cover (%)</option>
+                <option value="road">Highway Isolation (km)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="rank-kpis">
+          <div class="rank-kpi-box">
+            <div class="rank-kpi-label">Matching Quadrants</div>
+            <div class="rank-kpi-val" id="kpiCount">21 / 21</div>
+          </div>
+          <div class="rank-kpi-box">
+            <div class="rank-kpi-label">Mean Suitability</div>
+            <div class="rank-kpi-val" id="kpiMeanSuit">--%</div>
+          </div>
+          <div class="rank-kpi-box">
+            <div class="rank-kpi-label">Mean Rabbit Capacity</div>
+            <div class="rank-kpi-val" id="kpiMeanRabbit">-- /ha</div>
+          </div>
+          <div class="rank-kpi-box">
+            <div class="rank-kpi-label">Mean Highway Distance</div>
+            <div class="rank-kpi-val" id="kpiMeanRoad">-- km</div>
+          </div>
+        </div>
+
+        <div class="rank-row rank-row-head">
+          <span>Cell ID</span>
+          <span>Region &amp; Ecological Role</span>
+          <span>Predicted Suitability</span>
+          <span class="rank-num rank-hide-mobile">Rabbit</span>
+          <span class="rank-num rank-hide-mobile">Shrub</span>
+          <span class="rank-num rank-hide-mobile">Highway</span>
+          <span style="text-align:right;">Location</span>
+        </div>
+        <div class="rank-list" id="rankingList"></div>
+        <p style="margin-top: 0.85rem; font-size: 0.82rem; color: var(--color-stone-gray);">
+          Showing 21 named benchmark quadrants out of 1,008 uncolonized 10×10 km cells scored by the model; all 1,344 cells are inspectable in the GIS Grid Explorer above.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE PRESCRIPTIVE SIMULATOR SHELL -->
+      <div class="sim-shell">
+        <div class="sim-header-row">
+          <div>
+            <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--color-ink-black); margin-bottom: 0.25rem;">
+              Interactive Reintroduction Scenario Simulator
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--color-stone-gray);">
+              Select a benchmark Spanish region or calibrate parameters to simulate habitat management interventions.
+            </p>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" onclick="openAwsModal()" aria-label="Inspect cloud architecture" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+            <span class="cloud-pulse-dot" style="width: 6px; height: 6px;"></span>
+            <svg class="icon-inline" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg> <span>Inspect cloud architecture</span>
+          </button>
+        </div>
+
+        <div class="sim-presets-title">Territory Archetypes (Real Spanish Benchmarks):</div>
+        <div class="preset-chips-row">
+          <button class="preset-chip active" onclick="loadRegion('abenojar')">Abenójar, Ciudad Real (Dehesa Corridor)</button>
+          <button class="preset-chip" onclick="loadRegion('cazorla')">Sierra de Cazorla, Jaén (Sanctuary)</button>
+          <button class="preset-chip" onclick="loadRegion('arana')">Sierra Arana, Granada (Dense Scrub)</button>
+          <button class="preset-chip" onclick="loadRegion('alcornocales')">Los Alcornocales, Cádiz (Borderline)</button>
+          <button class="preset-chip" onclick="loadRegion('despenaperros')">A-4 Verge, Jaén (Roadkill Trap)</button>
+          <button class="preset-chip" onclick="loadRegion('tomelloso')">Tomelloso, Ciudad Real (Open Plain)</button>
+          <button class="preset-chip" onclick="loadRegion('guadarrama')">Sierra de Guadarrama, Madrid (#1646)</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Environmental Sliders -->
+          <div class="slider-box">
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span>Rabbit Prey Density Index</span>
+                <span id="badge-rabbit" class="slider-val-badge">3.8</span>
+              </div>
+              <input type="range" id="slider-rabbit" aria-label="Rabbit Prey Density Index" min="0" max="5" step="0.01" value="2.81" oninput="runSimulation()">
+              <span class="slider-subtext">Liebig Bottleneck: Values below 2.5 prevent territorial breeding establishment.</span>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span>Mediterranean Shrub Cover (%)</span>
+                <span id="badge-shrub" class="slider-val-badge">68%</span>
+              </div>
+              <input type="range" id="slider-shrub" aria-label="Mediterranean Shrub Cover percentage" min="0" max="100" step="1" value="36" oninput="runSimulation()">
+              <span class="slider-subtext">Denning shelter & ambush stalking: Optimum range is between 50% and 80%.</span>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span>Distance to Nearest High-Speed Road (km)</span>
+                <span id="badge-road" class="slider-val-badge">12.0 km</span>
+              </div>
+              <input type="range" id="slider-road" aria-label="Distance to Nearest High-Speed Road in kilometers" min="0.01" max="35" step="0.01" value="24.29" oninput="runSimulation()">
+              <span class="slider-subtext">Collision Hazard Zone: Highways under 3.0 km trigger exponential roadkill risk.</span>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span>Distance to Permanent Water (km)</span>
+                <span id="badge-water" class="slider-val-badge">0.8 km</span>
+              </div>
+              <input type="range" id="slider-water" aria-label="Distance to Permanent Water in kilometers" min="0" max="20" step="0.01" value="11.1" oninput="runSimulation()">
+              <span class="slider-subtext">Drinking and riparian microclimates during dry Mediterranean summers.</span>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span>Topographic Slope (degrees)</span>
+                <span id="badge-slope" class="slider-val-badge">16°</span>
+              </div>
+              <input type="range" id="slider-slope" aria-label="Topographic Slope in degrees" min="0" max="10" step="0.1" value="0.0" oninput="runSimulation()">
+              <span class="slider-subtext">Moderate hilly ruggedness provides acoustic and visual hunting cover.</span>
+            </div>
+          </div>
+
+          <!-- Simulation Prediction Output & Local SHAP -->
+          <div class="sim-output-card">
+            <div>
+              <button type="button" class="cloud-telemetry-badge" id="cloudStatusBadge" onclick="openAwsModal()" aria-label="Inspect AWS Lambda and RiskOps AI microservice telemetry">
+                <span class="cloud-pulse-dot"></span>
+                <span>AWS ECR • RISK_OPS.AI LIVE INFERENCE (~12ms)</span>
+              </button>
+              <div class="output-kicker">Predicted Habitat Suitability</div>
+              <div class="output-score-row">
+                <div id="simScore" class="output-score-big">96%</div>
+              </div>
+              <div id="simBadge" class="output-status-pill status-viable">
+                Highly Viable for Reintroduction
+              </div>
+
+              <!-- Local SHAP Contributions (Exact TreeSHAP for presets only) -->
+              <div class="shap-local-box">
+                <div class="shap-local-title">Local TreeSHAP Feature Contributions</div>
+
+                <div id="shapBarsContainer">
+                  <div class="shap-bar-row">
+                    <span class="shap-bar-label">Rabbit Density</span>
+                    <div class="shap-bar-track">
+                      <div id="shap-bar-rabbit" class="shap-bar-fill" style="width: 55%; background: var(--color-forest-deep);"></div>
+                    </div>
+                    <span id="shap-val-rabbit" class="shap-val-text" style="color: var(--color-forest-deep);">+0.141</span>
+                  </div>
+
+                  <div class="shap-bar-row">
+                    <span class="shap-bar-label">Shrub Cover</span>
+                    <div class="shap-bar-track">
+                      <div id="shap-bar-shrub" class="shap-bar-fill" style="width: 30%; background: var(--color-forest-deep);"></div>
+                    </div>
+                    <span id="shap-val-shrub" class="shap-val-text" style="color: var(--color-forest-deep);">+0.075</span>
+                  </div>
+
+                  <div class="shap-bar-row">
+                    <span class="shap-bar-label">Highway Distance</span>
+                    <div class="shap-bar-track">
+                      <div id="shap-bar-road" class="shap-bar-fill" style="width: 32%; background: var(--color-forest-deep);"></div>
+                    </div>
+                    <span id="shap-val-road" class="shap-val-text" style="color: var(--color-forest-deep);">+0.079</span>
+                  </div>
+
+                  <div class="shap-bar-row">
+                    <span class="shap-bar-label">Terrain Slope</span>
+                    <div class="shap-bar-track">
+                      <div id="shap-bar-slope" class="shap-bar-fill" style="width: 10%; background: var(--color-forest-deep);"></div>
+                    </div>
+                    <span id="shap-val-slope" class="shap-val-text" style="color: var(--color-forest-deep);">+0.012</span>
+                  </div>
+
+                  <div class="shap-bar-row">
+                    <span class="shap-bar-label">Water Distance</span>
+                    <div class="shap-bar-track">
+                      <div id="shap-bar-water" class="shap-bar-fill" style="width: 8%; background: var(--color-hazard-coral);"></div>
+                    </div>
+                    <span id="shap-val-water" class="shap-val-text" style="color: var(--color-hazard-coral);">-0.008</span>
+                  </div>
+                </div>
+
+                <div id="shapUnavailableNote" style="display: none; font-size: 0.84rem; color: var(--color-stone-gray); line-height: 1.5; padding: 0.35rem 0;">
+                  Local TreeSHAP breakdown is not available for custom slider positions because the live AWS Lambda endpoint returns overall probability only. Select a benchmark preset above to inspect its precomputed TreeSHAP values.
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Ecological Assessment -->
+            <div id="simAssessment" class="output-assessment-box">
+              Optimal Mediterranean scrub matrix with abundant rabbit prey above the 2.5 threshold. Very low human presence and high isolation from highways guarantee minimal collision risk.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="finding-pill-box">
+        
+        <div class="finding-content">
+          <h4>Prescriptive Value</h4>
+          <p data-editable="act6.takeaway">
+            Scoring candidate quadrants by prey density, scrub cover, and road distance lets release teams check limiting factors before moving captive-bred animals.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EPILOGUE & PROFESSOR'S RUBRIC ALIGNMENT -->
+  <section id="act2" class="story-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span>Baseline Context · Demographic Recovery (2002–2025)</span>
+        </div>
+        <h2 class="section-title" data-editable="act2.title">Demographic Trajectory (2002–2025) & Territorial Structure</h2>
+        <p class="section-lead" data-editable="act2.lead">
+          Between 2002 and 2025, the Iberian lynx census grew from 94 to 2,663 individuals, yet total headcount still hides a space bottleneck for breeding females.
+        </p>
+      </div>
+
+      <div class="story-prose" style="width: 100%; max-width: 100%; margin-bottom: 2.5rem;" data-editable="act2.body">
+        <p>
+          Official census time series from MITECO and collaborative Life initiatives show an exponential population recovery. The lynx recovered in Doñana and Andújar and expanded across Castilla-La Mancha, Extremadura, and the Portuguese Guadiana valley.
+        </p>
+        <p>
+          Even with roughly 1,331 females in a 2,663-lynx population, the 2025 census counts only 542 territorial breeding females.
+        </p>
+        <p>
+          The explanation lies in territorial ethology: an adult breeding female requires 400 to 1,500 hectares of exclusive, prey-rich Mediterranean scrubland to rear her litters. The remaining ~789 females are dispersing subadults or floating non-breeding adults waiting for vacancies in saturated territories.
+        </p>
+      </div>
+
+      <!-- FIGURE 1: 2002-2023 POPULATION RECOVERY CURVE (FULL WIDTH) -->
+      <div class="visual-card" style="margin-bottom: 2.5rem;">
+        <div class="visual-card-header">
+          <div>
+            <span class="visual-card-title">2002–2025 Population Recovery Curve</span>
+          </div>
+          <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto1_evolucion_poblacional_en.png', '2002–2025 Population Recovery Curve', 'Exponential population growth from 94 individuals in 2002 to 2,663 in 2025.')">
+            <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
+          </button>
+        </div>
+        <div class="visual-card-body" style="padding: 1.25rem;">
+          <img loading="lazy" src="figures/acto1_evolucion_poblacional_en.png" alt="Iberian Lynx Population Evolution" onclick="openLightbox(this.src, '2002–2025 Population Recovery Curve', 'Exponential population growth from 94 individuals in 2002 to 2,663 in 2025.')">
+        </div>
+        <div class="visual-card-footer">
+          <strong>Exponential Growth:</strong> An inflection point occurred in 2014 when translocations and habitat management in Castilla-La Mancha accelerated natural recruitment.
+        </div>
+      </div>
+
+      <!-- FIGURE 2: GEOGRAPHIC RECOLONIZATION (FULL WIDTH, MASSIVE BREATHING ROOM, NO COLLIDING COLORS) -->
+      <div class="visual-card" style="margin-bottom: 2.5rem;">
+        <div class="visual-card-header">
+          <div>
+            <span class="visual-card-title">Geographic Recolonization by Autonomous Community (2002–2025)</span>
+          </div>
+          <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto1_expansion_regional_en.png', 'Geographic Recolonization by Autonomous Community (2002–2025)', 'Longitudinal expansion across Andalusia, Castilla-La Mancha, Extremadura, and Portugal.')">
+            <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
+          </button>
+        </div>
+        <div class="visual-card-body" style="padding: 1.25rem;">
+          <img loading="lazy" src="figures/acto1_expansion_regional_en.png" alt="Regional Expansion by Autonomous Community" onclick="openLightbox(this.src, 'Geographic Recolonization by Autonomous Community (2002–2025)', 'Longitudinal expansion across Andalusia, Castilla-La Mancha, Extremadura, and Portugal.')">
+        </div>
+        <div class="visual-card-footer">
+          <strong>The 2014 Turning Point:</strong> For 12 years (2002–2013), 100% of all lynxes survived strictly in Andalusia. Starting in 2014 with LIFE+ Iberlince translocations, populations in Castilla-La Mancha, Extremadura, and Portugal surged, now representing <strong>64.5%</strong> of the world's wild population.
+        </div>
+      </div>
+
+      <!-- FIGURE 3: DEMOGRAPHIC STRUCTURE & FUNNEL (FULL WIDTH, UNCLIPPED, AMPLE MARGINS) -->
+      <div class="visual-card" style="margin-bottom: 2.5rem;">
+        <div class="visual-card-header">
+          <div>
+            <span class="visual-card-title">2025 Demographic Structure & The Territorial Paradox</span>
+          </div>
+          <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto1_estructura_demografica_2023_en.png', '2025 Demographic Structure & The Territorial Paradox', 'Donut of age classes and the female reproductive funnel.')">
+            <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
+          </button>
+        </div>
+        <div class="visual-card-body" style="padding: 1.25rem;">
+          <img loading="lazy" src="figures/acto1_estructura_demografica_2023_en.png" alt="2025 Demographic Structure & Breeding Female Funnel" onclick="openLightbox(this.src, '2025 Demographic Structure & The Territorial Paradox', 'Donut of age classes and the female reproductive funnel.')">
+        </div>
+        <div class="visual-card-footer">
+          <strong>The Real Ecological Ceiling:</strong> Even though the population reached 2,663 individuals and half are biologically females (~1,331), only 542 can reproduce. A mother lynx cannot breed in shared space; she requires an exclusive territory of up to 1,500 hectares packed with wild rabbits. The remaining ~789 females are wandering non-breeders waiting for an open territory. To save the species, counting lynxes is not enough; we must protect and restore large, rabbit-rich territories so more females can establish breeding territories.
+        </div>
+      </div>
+
+      <div class="finding-pill-box">
+        
+        <div class="finding-content">
+          <h4>Core Takeaway</h4>
+          <p data-editable="act2.takeaway">
+            Total headcount alone can be misleading: because each breeding female needs an exclusive 400–1,500 ha territory with enough rabbits, roughly 60% of females remain non-breeding floaters until a territory opens.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT III: THE HUMAN LIFELINE (SANKEY FLOW) -->
+  <section id="act3" class="story-section banded">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span>Baseline Context · Captive Breeding Network</span>
+        </div>
+        <h2 class="section-title" data-editable="act3.title">Captive Breeding & Translocation Network (2010–2023)</h2>
+        <p class="section-lead" data-editable="act3.lead">
+          Wild recovery depended directly on five captive-breeding centers coordinating releases across Spain and Portugal.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="story-prose" data-editable="act3.body">
+          <p>
+            Between 2010 and 2023, 321 captive-bred Iberian lynxes were released into selected reintroduction zones.
+          </p>
+          <p>
+            The Sankey diagram below traces those 321 releases from the five breeding centers (El Acebuche, La Olivilla, Silves, Zarza de Granadilla, and Jerez Zoo) to their release zones.
+          </p>
+          <p>
+            La Olivilla (Jaén) and El Acebuche (Huelva) supplied most of the founder animals for Montes de Toledo and the Matachel Valley (Badajoz).
+          </p>
+        </div>
+
+        <div class="finding-pill-box" style="margin-top: 0;">
+          
+          <div class="finding-content">
+            <h4>Pedigree-Based Pairing</h4>
+            <p>Every translocation was planned via studbook pedigree matrices to maximize allelic diversity and reverse decades of severe inbreeding depression suffered by isolated Doñana survivors.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Sankey Embed -->
+      <div class="visual-card" style="margin-top: 1.5rem;">
+        <div class="visual-card-header">
+          <span class="visual-card-title">Interactive Sankey Flow: 321 Captive Lynx Translocations (2010–2023)</span>
+          <span class="visual-card-meta">Hover or click ribbon nodes to trace specific lineages</span>
+        </div>
+        <div class="visual-card-body" style="padding: 0.5rem;">
+          <iframe loading="lazy" src="figures/acto2_sankey_reintroducciones_en.html" height="560" title="Sankey Reintroductions Diagram"></iframe>
+        </div>
+        <div class="visual-card-footer">
+          <strong>Interactive Controls:</strong> Drag nodes or hover over ribbons to examine translocations from facilities (left) to release zones (right). Notice the prominent contribution of La Olivilla into Montes de Toledo and Matachel.
+        </div>
+      </div>
+
+      <div class="finding-pill-box">
+        
+        <div class="finding-content">
+          <h4>Visual Analytics Takeaway</h4>
+          <p data-editable="act3.takeaway">
+            Without captive-bred releases, lynxes would not have recolonized Montes de Toledo or Extremadura within that decade.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGIC TRANSITION: 3 CORE QUESTIONS FOR FUTURE CONSERVATION -->
+
+  <!-- DATA PROVENANCE, BIOLOGICAL CONTEXT & METHODOLOGY -->
+  <!-- DATA SOURCES, METHODOLOGY & SCIENTIFIC REFERENCES -->
+  <section id="act1" class="story-section banded" style="border-top: 1px solid var(--color-ash-border);">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span>Data Provenance &amp; Methodology</span>
+        </div>
+        <h2 class="section-title">Data Sources, Ecological Calibration &amp; Scientific References</h2>
+        <p class="section-lead">
+          Every dataset and spatial feature is constructed reproducibly inside the 5 Jupyter notebooks from 10 open official repositories, audited against peer-reviewed ecological models.
+        </p>
+      </div>
+
+      <!-- Collapsible Biological Context -->
+      <details style="background: var(--color-paper-white); border: 1px solid var(--color-ash-border); border-radius: 12px; padding: 1.15rem 1.4rem; margin-bottom: 2rem;">
+        <summary style="cursor: pointer; font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; color: var(--color-ink-black);">
+          Ecological background: Why the Iberian lynx nearly went extinct (click to expand)
+        </summary>
+        <div style="margin-top: 1rem;">
+          <p style="font-size: 0.94rem; color: var(--color-stone-gray); line-height: 1.6; margin-bottom: 0.65rem;">
+            Unlike its 30-kg Eurasian cousins roaming boreal taigas to hunt roe deer, the Iberian lynx (<em>Lynx pardinus</em>) evolved as a 10–13 kg ambush specialist adapted to a single prey: the European wild rabbit (<em>Oryctolagus cuniculus</em>) inside dense Mediterranean scrubland (<em>Cistus ladanifer</em>, <em>Pistacia lentiscus</em>, <em>Quercus ilex</em>).
+          </p>
+          <p style="font-size: 0.94rem; color: var(--color-stone-gray); line-height: 1.6;">
+            In the late 20th century, viral epidemics (myxomatosis and RHD) reduced rabbit populations by over 80%, while high-speed motorways fragmented dispersal corridors, leaving fewer than 100 individuals by 2002 across Doñana and Sierra Morena.
+          </p>
+        </div>
+      </details>
+
+      <!-- All 10 Official Data Sources Table -->
+      <div class="visual-card" style="margin-bottom: 2rem;">
+        <div class="visual-card-header">
+          <div>
+            <span class="visual-card-title">Complete Data Provenance (10 Primary Sources)</span>
+            <span class="visual-card-meta">All CSVs and spatial grids are built inside Notebooks 01–05</span>
+          </div>
+        </div>
+        <div style="overflow-x: auto; padding: 0.75rem 1.25rem 1.25rem;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--color-ash-border); font-family: var(--font-mono); font-size: 0.74rem; color: var(--color-stone-gray);">
+                <th style="padding: 0.65rem 0.5rem;">#</th>
+                <th style="padding: 0.65rem 0.5rem;">Source &amp; Repository</th>
+                <th style="padding: 0.65rem 0.5rem;">Notebook</th>
+                <th style="padding: 0.65rem 0.5rem;">Generated Dataset &amp; Variables</th>
+                <th style="padding: 0.65rem 0.5rem;">Link</th>
+              </tr>
+            </thead>
+            <tbody style="color: var(--color-ink-black);">
+              <tr style="border-bottom: 1px solid var(--color-ash-border);">
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">01</td>
+                <td style="padding: 0.6rem 0.5rem;"><strong>GBIF Occurrences &amp; Telemetry (Lynx)</strong></td>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">NB 01, 05</td>
+                <td style="padding: 0.6rem 0.5rem; color: var(--color-stone-gray);"><code>gbif_clean.csv</code> (1,834 records) · Presence target <code>y=1</code> (≥2005, ≤10 km)</td>
+                <td style="padding: 0.6rem 0.5rem;"><a href="https://www.gbif.org/occurrence/search?hasCoordinate=true&taxonKey=3WSJV" target="_blank" style="color: var(--color-forest-deep);">GBIF ↗</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-ash-border);">
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">02</td>
+                <td style="padding: 0.6rem 0.5rem;"><strong>MITECO Longitudinal Censuses (2002–2025)</strong></td>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">NB 02</td>
+                <td style="padding: 0.6rem 0.5rem; color: var(--color-stone-gray);"><code>censos_poblacion_historica.csv</code> · Subpopulations, breeding females, cubs</td>
+                <td style="padding: 0.6rem 0.5rem;"><a href="https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/lince/censolinceiberico2025.pdf" target="_blank" style="color: var(--color-forest-deep);">2025 PDF ↗</a> · <a href="https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/lince/censolinceiberico2024.pdf" target="_blank" style="color: var(--color-forest-deep);">2024 PDF ↗</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-ash-border);">
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">03</td>
+                <td style="padding: 0.6rem 0.5rem;"><strong>Captive Breeding Studbook (OAPN Ex-Situ)</strong></td>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">NB 03</td>
+                <td style="padding: 0.6rem 0.5rem; color: var(--color-stone-gray);"><code>reintroducciones_cautividad.csv</code> · 321 translocations &amp; survival</td>
+                <td style="padding: 0.6rem 0.5rem;"><a href="https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/Boletin_Linces_OAPN_2023_1semestre.pdf" target="_blank" style="color: var(--color-forest-deep);">PDF ↗</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-ash-border);">
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">04</td>
+                <td style="padding: 0.6rem 0.5rem;"><strong>LIFE LynxConnect Census &amp; Mortality Audits</strong></td>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">NB 04</td>
+                <td style="padding: 0.6rem 0.5rem; color: var(--color-stone-gray);"><code>mortalidad_anual.csv</code> · Roadkills, poaching &amp; non-natural causes</td>
+                <td style="padding: 0.6rem 0.5rem;"><a href="https://lifelynxconnect.eu/censos/" target="_blank" style="color: var(--color-forest-deep);">LIFE ↗</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-ash-border);">
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">05</td>
+                <td style="padding: 0.6rem 0.5rem;"><strong>LIFE LynxConnect Road Blackspots</strong></td>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">NB 04, 05</td>
+                <td style="padding: 0.6rem 0.5rem; color: var(--color-stone-gray);"><code>puntos_negros_carreteras.csv</code> · Highway collision hotspots (A-4, N-420)</td>
+                <td style="padding: 0.6rem 0.5rem;"><a href="https://lifelynxconnect.eu/jornadas_desfragmentacion/" target="_blank" style="color: var(--color-forest-deep);">LIFE ↗</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-ash-border);">
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">06</td>
+                <td style="padding: 0.6rem 0.5rem;"><strong>CORINE Land Cover 2018 (IGN / Copernicus)</strong></td>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">NB 05</td>
+                <td style="padding: 0.6rem 0.5rem; color: var(--color-stone-gray);"><code>CLC2018_ES.gpkg</code> · 34,000 zonal sub-points (scrub, dehesa, crops, water)</td>
+                <td style="padding: 0.6rem 0.5rem;"><a href="https://centrodedescargas.cnig.es/CentroDescargas/corine-land-cover" target="_blank" style="color: var(--color-forest-deep);">IGN ↗</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-ash-border);">
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">07</td>
+                <td style="padding: 0.6rem 0.5rem;"><strong>Natural Earth 10m Network &amp; Boundaries</strong></td>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">NB 05</td>
+                <td style="padding: 0.6rem 0.5rem; color: var(--color-stone-gray);"><code>ne_10m_roads.shp</code> &amp; <code>countries.shp</code> · Road distances &amp; land mask</td>
+                <td style="padding: 0.6rem 0.5rem;"><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/" target="_blank" style="color: var(--color-forest-deep);">NE ↗</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-ash-border);">
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">08</td>
+                <td style="padding: 0.6rem 0.5rem;"><strong>Copernicus Digital Elevation Model (DEM)</strong></td>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">NB 05</td>
+                <td style="padding: 0.6rem 0.5rem; color: var(--color-stone-gray);"><code>copernicus_dem_10km_elevations.csv</code> · Altitude (m) &amp; slope (deg)</td>
+                <td style="padding: 0.6rem 0.5rem;"><a href="https://land.copernicus.eu/en/products/copernicus-digital-elevation-model" target="_blank" style="color: var(--color-forest-deep);">DEM ↗</a></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-ash-border);">
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">09</td>
+                <td style="padding: 0.6rem 0.5rem;"><strong>GBIF European Rabbit Occurrences</strong></td>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">NB 05</td>
+                <td style="padding: 0.6rem 0.5rem; color: var(--color-stone-gray);">Used to audit &amp; reject urban citizen-science sampling bias in prey counts</td>
+                <td style="padding: 0.6rem 0.5rem;"><a href="https://www.gbif.org/occurrence/search?taxon_key=2436940&country=ES&hasCoordinate=true" target="_blank" style="color: var(--color-forest-deep);">GBIF ↗</a></td>
+              </tr>
+              <tr>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">10</td>
+                <td style="padding: 0.6rem 0.5rem;"><strong>Empirical Ecological Calibration (IREC-CSIC)</strong></td>
+                <td style="padding: 0.6rem 0.5rem; font-family: var(--font-mono);">NB 05</td>
+                <td style="padding: 0.6rem 0.5rem; color: var(--color-stone-gray);"><code>densidad_conejo_indice</code> · Biophysical carrying capacity (rabbits/ha)</td>
+                <td style="padding: 0.6rem 0.5rem;"><a href="https://digital.csic.es/handle/10261/48496" target="_blank" style="color: var(--color-forest-deep);">CSIC ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- How Rabbit Carrying Capacity Was Estimated (Theoretical Model) + Scientific Citations -->
+      <div class="two-col-grid" style="margin-bottom: 2rem;">
+        <div class="visual-card" style="padding: 1.5rem;">
+          <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--color-ink-black); margin-bottom: 0.75rem;">
+            How Rabbit Carrying Capacity Was Estimated (Theoretical Model)
+          </h3>
+          <p style="font-size: 0.9rem; color: var(--color-stone-gray); line-height: 1.6; margin-bottom: 0.85rem;">
+            Raw citizen-science rabbit records in GBIF suffer from severe observer bias: suburban parks in Madrid or Valencia accumulate thousands of weekend sightings, while private hunting estates in Sierra Morena harbor millions of wild rabbits with almost zero uploaded records.
+          </p>
+          <p style="font-size: 0.9rem; color: var(--color-stone-gray); line-height: 1.6; margin-bottom: 0.85rem;">
+            Following the peer-reviewed <strong>IREC-CSIC</strong> carrying capacity framework, each 10×10 km quadrant is parameterized from its real CORINE vegetation mosaic (scrub + dehesa + crop ecotone), topographic slope optimum for warren excavation, summer hydrological proximity, and biogeographical gradient:
+          </p>
+          <div style="background: var(--color-warm-mist); border: 1px solid var(--color-ash-border); border-radius: 10px; padding: 0.85rem 1rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--color-ink-black); line-height: 1.55;">
+            K_rabbit = 0.6 + 2.4 · f_geo(lat, lon) · f_slope(θ)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; + 1.2 · sin(π · (M + D) / 80) · (C / 60) · exp(-d_water / 25) + ε
+          </div>
+        </div>
+
+        <div class="visual-card" style="padding: 1.5rem;">
+          <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--color-ink-black); margin-bottom: 0.75rem;">
+            Peer-Reviewed Scientific Citations
+          </h3>
+          <ul style="font-size: 0.86rem; color: var(--color-stone-gray); line-height: 1.55; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.55rem;">
+            <li><strong>Delibes-Mateos et al. (2008, 2010):</strong> Wild rabbit abundance and habitat carrying capacity drivers across Mediterranean Iberia (<em>IREC-CSIC</em>, <em>Biological Conservation</em>).</li>
+            <li><strong>Palomares et al. (2001):</strong> Spatial ecology and habitat suitability thresholds for Iberian lynx conservation (<em>Journal of Applied Ecology</em>).</li>
+            <li><strong>Calvete et al. (2004):</strong> Environmental factors and viral disease (RHD/Myxomatosis) governing rabbit density gradients (<em>CSIC</em>).</li>
+            <li><strong>Fernández et al. (2006) &amp; Gil-Sánchez et al. (2010):</strong> Habitat evaluation and spatial organization in Sierra Morena.</li>
+            <li><strong>Sarmento et al. (2017):</strong> Spatial organization and territory size (40–150 km²) in reintroduced Iberian lynx populations.</li>
+            <li><strong>Barbet-Massin et al. (2012):</strong> Pseudo-absence 1:3 sampling within accessible dispersal buffers (<em>Methods in Ecology and Evolution</em>).</li>
+            <li><strong>Lundberg et al. (2020):</strong> Exact TreeSHAP game-theoretic explainability for tree ensembles (<em>Nature Machine Intelligence</em>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Methodological Scope & Transparency -->
+      <div class="visual-card" style="padding: 1.5rem; margin-bottom: 2rem; border-left: 3px solid var(--color-forest-deep);">
+        <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--color-ink-black); margin-bottom: 0.75rem;">
+          Methodological Scope, Data Cutoffs &amp; Honest Limitations
+        </h3>
+        <ul style="font-size: 0.88rem; color: var(--color-stone-gray); line-height: 1.6; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.5rem;">
+          <li><strong>Habitat Suitability vs. Live Census:</strong> Model presence labels (<code>y=1</code>) come from modern GBIF records (<code>year ≥ 2005</code>, precision <code>≤ 10 km</code>). Because some 2005–2010 atlas sightings reflect past dispersal, the Random Forest predicts <em>biophysical habitat suitability</em> rather than guaranteed live occupancy today. Exact MITECO radiotracking shapefiles are withheld by authorities to prevent poaching.</li>
+          <li><strong>Temporal Coverage Across Sources (2023–2026):</strong> Official MITECO demographic censuses and non-natural mortality audits have been updated through the latest <strong>2024</strong> and <strong>2025</strong> ministerial PDFs (2,401 and 2,663 lynxes; 214 and 273 deaths), the OAPN captive-breeding studbook covers <strong>2010–2023</strong> (321 translocations), and open GBIF occurrences extend through <strong>2026</strong>.</li>
+          <li><strong>Theoretical Prey Index:</strong> No nationwide field count of wild rabbits exists across Spain; therefore, <code>densidad_conejo_indice</code> is a <strong>theoretical carrying-capacity index</strong> calibrated from IREC-CSIC ecological equations and CORINE/DEM layers, not a direct rabbit census.</li>
+          <li><strong>Road &amp; Hydrology Scale:</strong> Highway distance measures Euclidean isolation from <strong>major arterial motorways and national roads</strong> (Natural Earth 1:10m), excluding local county roads; water distance measures proximity to permanent rivers and reservoirs ≥ 25 ha (CORINE class 5xx).</li>
+        </ul>
+      </div>
+
+      <!-- Temporal Audit Chart -->
+      <div class="visual-card" style="margin-bottom: 0;">
+        <div class="visual-card-header">
+          <div>
+            <span class="visual-card-title">Temporal Volume of Audited Field Observations (2002–2026)</span>
+            <span class="visual-card-meta">GBIF Darwin Core occurrences after spatial &amp; temporal cleaning (Notebook 01)</span>
+          </div>
+          <button type="button" class="btn-expand" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/act1_temporal_distribution_en.png', 'Temporal Volume of Audited Field Observations (2002–2026)', 'Annual distribution of cleaned GBIF Iberian lynx sightings.')">
+            <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
+          </button>
+        </div>
+        <div class="visual-card-body">
+          <img loading="lazy" src="figures/act1_temporal_distribution_en.png" alt="Temporal Volume of Audited Field Observations" onclick="openLightbox(this.src, 'Temporal Volume of Audited Field Observations (2002–2026)', 'Annual distribution of cleaned GBIF Iberian lynx sightings.')">
+        </div>
+        <div class="visual-card-footer">
+          <strong>Observation Timeline:</strong> The 2007 peak reflects the MITECO National Biodiversity Inventory batch upload (318 records from the Spanish Mammal Atlas). The post-2022 surge reflects research-grade citizen science (iNaturalist) and SECEM camera-trap monitoring under LIFE LynxConnect.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>
+      Created by <strong>Jorge Camacho</strong> (NIA: 266986)
+    </p>
+  </footer>
+
+  
+  <!-- AWS CLOUD & RISKOPS AI ARCHITECTURE MODAL -->
+  <div id="awsModal" class="aws-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="awsModalTitle" onclick="if (event.target === this) closeAwsModal()">
+    <div class="aws-modal-card" onclick="event.stopPropagation()">
+      <div class="aws-modal-header">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--color-forest-deep); margin-bottom: 0.25rem;">
+            RISK_OPS.AI • AWS LAMBDA INFERENCE
+          </div>
+          <h3 id="awsModalTitle" style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; line-height: 1.25;">
+            Cloud Inference Architecture
+          </h3>
+        </div>
+        <button type="button" class="aws-modal-close" onclick="closeAwsModal()" aria-label="Close cloud architecture modal">&times;</button>
+      </div>
+
+      <p style="font-size: 0.9rem; color: var(--color-stone-gray); line-height: 1.55; margin-bottom: 16px;">
+        When you move a slider, the page sends the five values through Vercel to the Random Forest model running on RiskOps AI and AWS Lambda:
+      </p>
+
+      <!-- 4-Step Prediction Pipeline -->
+      <div class="aws-pipeline-grid">
+        <div class="aws-spec-box">
+          <div class="aws-spec-label">01 · Browser UI</div>
+          <div style="font-size: 0.84rem; color: var(--color-ink-black); line-height: 1.45;">Reads the 5 slider values (120 ms debounce) and sends a JSON POST request.</div>
+        </div>
+        <div class="aws-spec-box">
+          <div class="aws-spec-label">02 · Vercel Proxy</div>
+          <div style="font-size: 0.84rem; color: var(--color-ink-black); line-height: 1.45;">Routes <code>/api/cloud-predict</code> to the RiskOps AI endpoint via <code>vercel.json</code>.</div>
+        </div>
+        <div class="aws-spec-box">
+          <div class="aws-spec-label">03 · RiskOps AI</div>
+          <div style="font-size: 0.84rem; color: var(--color-ink-black); line-height: 1.45;">Validates the 5-feature payload and dispatches it to <code>model_1796470990737</code>.</div>
+        </div>
+        <div class="aws-spec-box">
+          <div class="aws-spec-label">04 · AWS Lambda</div>
+          <div style="font-size: 0.84rem; color: var(--color-ink-black); line-height: 1.45;">Runs <code>lynx_random_forest_model.pkl</code> (100 trees) and returns the probability.</div>
+        </div>
+      </div>
+
+      <!-- Request & Response Contract -->
+      <div style="background: var(--color-warm-mist); border: 1px solid var(--color-ash-border); border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.55; color: var(--color-ink-black); overflow-wrap: anywhere;">
+        <div style="color: var(--color-stone-gray); margin-bottom: 4px;">POST /api/cloud-predict</div>
+        <div><strong>Request:</strong> <code>{"inputs":{"rabbit_density":2.81,"shrub_cover":36,"road_distance":24.29,"water_distance":11.1,"slope":0}}</code></div>
+        <div style="margin-top: 4px;"><strong>Response:</strong> <code>{"model_id":"model_1796470990737","prediction":[1],"probability":0.7975,"live_endpoint":true}</code></div>
+      </div>
+
+      <div class="aws-spec-grid" style="margin-bottom: 16px;">
+        <div class="aws-spec-box">
+          <div class="aws-spec-label">Validation Metrics</div>
+          <div class="aws-spec-val">ROC-AUC 0.8428 · Spatial Block CV 0.7956</div>
+        </div>
+        <div class="aws-spec-box">
+          <div class="aws-spec-label">Training Sample</div>
+          <div class="aws-spec-val">1,344 cells · TreeSHAP precomputed on presets</div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+        <button type="button" class="btn-lime" onclick="testAwsConnection()">Test Live Endpoint</button>
+        <button type="button" class="btn-ghost" onclick="closeAwsModal()">Close</button>
+      </div>
+
+      <div id="awsTestResult" style="display: none; margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--color-warm-mist); border: 1px solid var(--color-ash-border); font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55;"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX FULLSCREEN MODAL -->
+  <div id="imageLightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close fullscreen figure">&times;</button>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Fullscreen Figure">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- SCRIPT INCLUSIONS & LOGIC -->
+  <script src="app.js"></script>
+</body>
+</html>

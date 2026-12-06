@@ -1,0 +1,7 @@
+.vercel
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+data/raw/corine/
+data/raw/natural_earth/*.zip
+*.zip
