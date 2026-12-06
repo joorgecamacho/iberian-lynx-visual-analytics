@@ -398,10 +398,10 @@
         </div>
         <div class="rank-controls">
           <div class="tier-pills" id="tierPills">
-            <button class="tier-btn active" onclick="setTierFilter('all', this)">All quadrants</button>
-            <button class="tier-btn" onclick="setTierFilter('viable', this)">Viable (≥70%)</button>
-            <button class="tier-btn" onclick="setTierFilter('corridor', this)">Corridor (45–69%)</button>
-            <button class="tier-btn" onclick="setTierFilter('low', this)">Unsuitable (&lt;45%)</button>
+            <button type="button" class="tier-btn active" onclick="setTierFilter('all', this)">All quadrants</button>
+            <button type="button" class="tier-btn" onclick="setTierFilter('viable', this)">Viable (≥70%)</button>
+            <button type="button" class="tier-btn" onclick="setTierFilter('corridor', this)">Corridor (45–69%)</button>
+            <button type="button" class="tier-btn" onclick="setTierFilter('low', this)">Unsuitable (&lt;45%)</button>
           </div>
 
           <div class="rank-sliders">
@@ -410,7 +410,7 @@
                 <span>Min Suitability</span>
                 <strong id="lblMinSuit">0%</strong>
               </div>
-              <input type="range" id="filterMinSuit" min="0" max="90" step="5" value="0" oninput="renderRankingDashboard()">
+              <input type="range" id="filterMinSuit" aria-label="Minimum predicted suitability percentage" min="0" max="90" step="5" value="0" oninput="renderRankingDashboard()">
             </div>
 
             <div class="rank-control-item">
@@ -418,12 +418,12 @@
                 <span id="lblFilterThird">Min Rabbit /ha</span>
                 <strong id="lblMinRabbit">0.0</strong>
               </div>
-              <input type="range" id="filterMinRabbit" min="0" max="3.0" step="0.2" value="0" oninput="renderRankingDashboard()">
+              <input type="range" id="filterMinRabbit" aria-label="Minimum rabbit density or crops filter" min="0" max="3.0" step="0.2" value="0" oninput="renderRankingDashboard()">
             </div>
 
             <div class="rank-control-item" style="min-width: 145px;">
               <div class="rank-control-label"><span>Highway Isolation</span></div>
-              <select id="filterRoad" class="rank-select" onchange="renderRankingDashboard()">
+              <select id="filterRoad" aria-label="Filter by minimum highway distance" class="rank-select" onchange="renderRankingDashboard()">
                 <option value="0">Any distance</option>
                 <option value="10">≥ 10 km from highway</option>
                 <option value="20">≥ 20 km from highway</option>
@@ -432,7 +432,7 @@
 
             <div class="rank-control-item" style="min-width: 145px;">
               <div class="rank-control-label"><span>Sort by</span></div>
-              <select id="sortBy" class="rank-select" onchange="renderRankingDashboard()">
+              <select id="sortBy" aria-label="Sort candidate quadrants" class="rank-select" onchange="renderRankingDashboard()">
                 <option value="suitability">Suitability (%)</option>
                 <option value="rabbit">Rabbit Density (/ha)</option>
                 <option value="shrub">Shrub Cover (%)</option>
@@ -505,13 +505,13 @@
 
         <div class="sim-presets-title">Territory Archetypes (Real Spanish Benchmarks):</div>
         <div class="preset-chips-row">
-          <button class="preset-chip active" onclick="loadRegion('abenojar')">Abenójar, Ciudad Real (Dehesa Corridor)</button>
-          <button class="preset-chip" onclick="loadRegion('cazorla')">Sierra de Cazorla, Jaén (Sanctuary)</button>
-          <button class="preset-chip" onclick="loadRegion('arana')">Sierra Arana, Granada (Dense Scrub)</button>
-          <button class="preset-chip" onclick="loadRegion('alcornocales')">Los Alcornocales, Cádiz (Borderline)</button>
-          <button class="preset-chip" onclick="loadRegion('despenaperros')">A-4 Verge, Jaén (Roadkill Trap)</button>
-          <button class="preset-chip" onclick="loadRegion('tomelloso')">Tomelloso, Ciudad Real (Open Plain)</button>
-          <button class="preset-chip" onclick="loadRegion('guadarrama')">Sierra de Guadarrama, Madrid (#1646)</button>
+          <button type="button" class="preset-chip active" onclick="loadRegion('abenojar')">Abenójar, Ciudad Real (Dehesa Corridor)</button>
+          <button type="button" class="preset-chip" onclick="loadRegion('cazorla')">Sierra de Cazorla, Jaén (Sanctuary)</button>
+          <button type="button" class="preset-chip" onclick="loadRegion('arana')">Sierra Arana, Granada (Dense Scrub)</button>
+          <button type="button" class="preset-chip" onclick="loadRegion('alcornocales')">Los Alcornocales, Cádiz (Borderline)</button>
+          <button type="button" class="preset-chip" onclick="loadRegion('despenaperros')">A-4 Verge, Jaén (Roadkill Trap)</button>
+          <button type="button" class="preset-chip" onclick="loadRegion('tomelloso')">Tomelloso, Ciudad Real (Open Plain)</button>
+          <button type="button" class="preset-chip" onclick="loadRegion('guadarrama')">Sierra de Guadarrama, Madrid (#1646)</button>
         </div>
 
         <div class="sim-grid">

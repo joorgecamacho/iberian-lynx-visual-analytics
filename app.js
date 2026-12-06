@@ -1325,5 +1325,12 @@
       }
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAwsModal();
+        closeLightbox();
+      }
+    });
+
     document.addEventListener('DOMContentLoaded', () => { renderRankingDashboard(); runSimulation(candidateRegions.abenojar.assessment, 'abenojar'); });
 
