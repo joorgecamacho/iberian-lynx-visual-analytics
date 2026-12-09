@@ -132,45 +132,45 @@
     const candidateRegions = {
       abenojar: {
         name: "Abenójar, Ciudad Real (#1280, Dehesa Corridor)",
-        rabbit: 0.65, shrub: 36, road: 24.29, water: 11.1, slope: 7.4,
-        shap: { rabbit: -0.004, shrub: 0.076, road: 0.065, water: 0.009, slope: 0.096 },
-        assessment: "Natural Dispersal Corridor (Quadrant #1280, Abenójar): Bridges Sierra Morena and Montes de Toledo with 36% Mediterranean scrub, 7.4° terrain slope, and 24.29 km isolation from major highways."
+        rabbit: 2.24, shrub: 36, road: 24.29, water: 11.1, slope: 7.4,
+        shap: { rabbit: 0.08, shrub: 0.084, road: 0.053, water: 0.0, slope: 0.051 },
+        assessment: "Quadrant #1280: 2.24 rabbits/ha, 36% scrub, 24.29 km from highways, 7.4° slope (Model B suitability: 76.6%)."
       },
       cazorla: {
         name: "Sierra de Cazorla, Jaén (#2110, Mountain Sanctuary)",
-        rabbit: 1.46, shrub: 44, road: 25.52, water: 2.57, slope: 8.9,
-        shap: { rabbit: -0.019, shrub: 0.068, road: 0.117, water: 0.043, slope: 0.043 },
-        assessment: "Prime Uncolonized Sanctuary (Quadrant #2110): Continuous Mediterranean shrubland (44%), 8.9° mountain relief, nearby water (2.57 km), and extreme highway isolation (25.52 km)."
+        rabbit: 2.17, shrub: 44, road: 25.52, water: 2.57, slope: 8.9,
+        shap: { rabbit: 0.09, shrub: 0.091, road: 0.084, water: 0.036, slope: 0.049 },
+        assessment: "Quadrant #2110: 2.17 rabbits/ha, 44% scrub, 25.52 km from highways, 8.9° slope (Model B suitability: 84.9%)."
       },
       arana: {
         name: "Sierra Arana, Granada (#1776, Dense Scrub Pilot)",
-        rabbit: 0.96, shrub: 68, road: 13.61, water: 7.26, slope: 15.1,
-        shap: { rabbit: -0.002, shrub: 0.049, road: -0.026, water: 0.001, slope: 0.143 },
-        assessment: "Dense Woody Refuge (Quadrant #1776): Exceptional 68% scrub cover and 15.1° rugged terrain, matching LIFE LynxConnect active pilot release conditions."
+        rabbit: 1.45, shrub: 68, road: 13.61, water: 7.26, slope: 15.1,
+        shap: { rabbit: 0.016, shrub: 0.09, road: -0.013, water: -0.006, slope: 0.173 },
+        assessment: "Quadrant #1776: 1.45 rabbits/ha, 68% scrub, 13.61 km from highways, 15.1° slope (Model B suitability: 75.9%)."
       },
       alcornocales: {
         name: "Los Alcornocales, Cádiz (#777, Mountain Corridor)",
-        rabbit: 1.20, shrub: 20, road: 25.06, water: 8.64, slope: 15.9,
-        shap: { rabbit: -0.030, shrub: 0.024, road: 0.119, water: 0.010, slope: 0.098 },
-        assessment: "Southern Mountain Sanctuary (Quadrant #777): Well-isolated from highways (25.06 km) with 15.9° slope (83.3% in Model A; 72.0% in Model B)."
+        rabbit: 1.62, shrub: 20, road: 25.06, water: 8.64, slope: 15.9,
+        shap: { rabbit: 0.037, shrub: 0.021, road: 0.092, water: 0.002, slope: 0.111 },
+        assessment: "Quadrant #777: 1.62 rabbits/ha, 20% scrub, 25.06 km from highways, 15.9° slope (Model B suitability: 76.1%)."
       },
       despenaperros: {
         name: "A-4 Verge, Jaén (Highway Ecological Trap)",
         rabbit: 3.4, shrub: 52, road: 0.8, water: 1.5, slope: 2.0,
-        shap: { rabbit: -0.007, shrub: 0.009, road: -0.070, water: 0.019, slope: -0.223 },
+        shap: { rabbit: 0.039, shrub: 0.016, road: -0.063, water: 0.02, slope: -0.245 },
         assessment: "Severe Roadkill Ecological Trap: Despite high prey (3.4/ha) and scrub (52%), flat verge terrain (2.0°) right beside a motorway (<1 km) creates high collision risk."
       },
       tomelloso: {
         name: "Tomelloso, Ciudad Real (#2126, Open Plain)",
         rabbit: 1.23, shrub: 0, road: 8.94, water: 15.33, slope: 0.2,
-        shap: { rabbit: -0.028, shrub: -0.140, road: -0.050, water: -0.019, slope: -0.151 },
-        assessment: "Structural Shelter Failure (Quadrant #2126): Flat agricultural plains (0% shrub cover, 0.2° slope) offer zero ambush or breeding cover (11.1% in Model B, 1.8% in Model A)."
+        shap: { rabbit: -0.091, shrub: -0.14, road: -0.034, water: -0.019, slope: -0.116 },
+        assessment: "Structural Shelter Failure (Quadrant #2126): Flat agricultural plains (0% shrub cover, 0.2° slope) offer zero ambush or breeding cover (9.7% in Model B, 1.8% in Model A)."
       },
       guadarrama: {
         name: "Sierra de Guadarrama, Madrid (#1646)",
-        rabbit: 1.14, shrub: 36, road: 6.88, water: 6.23, slope: 8.1,
-        shap: { rabbit: -0.037, shrub: 0.069, road: -0.035, water: -0.004, slope: 0.097 },
-        assessment: "Moderate-Suitability Highland Corridor (Quadrant #1646): Mountain slope (8.1°) and 36% scrub offset proximity to the Madrid road network (6.88 km)."
+        rabbit: 1.35, shrub: 36, road: 6.88, water: 6.23, slope: 8.1,
+        shap: { rabbit: -0.049, shrub: 0.069, road: -0.018, water: -0.011, slope: 0.087 },
+        assessment: "Quadrant #1646: 1.35 rabbits/ha, 36% scrub, 6.88 km from highways, 8.1° slope (Model B suitability: 57.6%)."
       }
     };
 
@@ -468,7 +468,7 @@
           resultBox.innerHTML = `<strong>[HTTP ${resp.status} OK] Production Microservice Healthy & Online</strong><br>
 • Architecture Pipeline: Vercel Edge CDN → RiskOps AI Gateway → AWS Lambda Microservice<br>
 • Execution Latency: ${latencyDisplay} (In-memory serverless inference)<br>
-• Machine Learning Engine: Scikit-Learn Random Forest (100 Decision Trees • Test ROC-AUC: 0.7775 • Spatial Block CV: 0.7278)<br>
+• Machine Learning Engine: Scikit-Learn Random Forest (100 Decision Trees • Test ROC-AUC: 0.8264 • Spatial Block CV: 0.7569)<br>
 • Regulatory Compliance: EU AI Act Annex III Audited • Article 14 Human-in-the-Loop Active<br>
 • Digital Signature: Verified & Cryptographically Sealed (Jorge Camacho • UPF 2026)<br>
 <em>Real-time inference operational. Telemetry logging active.</em>`;
@@ -532,8 +532,8 @@
     "place": "Guadalmez, Ciudad Real",
     "role": "Corridor",
     "Region": "Guadalmez, Ciudad Real [#1101]",
-    "suitability": 80.7,
-    "rabbit": 0.67,
+    "suitability": 88.9,
+    "rabbit": 2.33,
     "shrub": 44.0,
     "road": 41.75,
     "water": 5.1,
@@ -546,8 +546,8 @@
     "place": "Almadén, Ciudad Real",
     "role": "Corridor",
     "Region": "Almadén, Ciudad Real [#1161]",
-    "suitability": 79.2,
-    "rabbit": 1.05,
+    "suitability": 85.6,
+    "rabbit": 2.74,
     "shrub": 24.0,
     "road": 29.26,
     "water": 4.25,
@@ -556,26 +556,12 @@
     "lon": -4.7847
   },
   {
-    "cell_id": 1108,
-    "place": "Helechosa de los Montes, Badajoz",
-    "role": "Corridor",
-    "Region": "Helechosa de los Montes, Badajoz [#1108]",
-    "suitability": 75.5,
-    "rabbit": 0.74,
-    "shrub": 44.0,
-    "road": 13.43,
-    "water": 0.31,
-    "slope": 7.2,
-    "lat": 39.3287,
-    "lon": -4.9143
-  },
-  {
     "cell_id": 2110,
     "place": "Castril (Cazorla), Granada",
     "role": "New Sanctuary",
     "Region": "Castril (Cazorla), Granada [#2110]",
-    "suitability": 75.1,
-    "rabbit": 1.46,
+    "suitability": 84.9,
+    "rabbit": 2.17,
     "shrub": 44.0,
     "road": 25.52,
     "water": 2.57,
@@ -584,124 +570,26 @@
     "lon": -2.8296
   },
   {
-    "cell_id": 2057,
-    "place": "Pozo Alcón (Cazorla), Jaén",
-    "role": "New Sanctuary",
-    "Region": "Pozo Alcón (Cazorla), Jaén [#2057]",
-    "suitability": 74.5,
-    "rabbit": 0.81,
-    "shrub": 28.0,
-    "road": 34.92,
-    "water": 3.52,
-    "slope": 20.3,
-    "lat": 37.8124,
-    "lon": -2.9432
-  },
-  {
-    "cell_id": 1103,
-    "place": "Chillón, Ciudad Real",
+    "cell_id": 1108,
+    "place": "Helechosa de los Montes, Badajoz",
     "role": "Corridor",
-    "Region": "Chillón, Ciudad Real [#1103]",
-    "suitability": 74.3,
-    "rabbit": 0.58,
-    "shrub": 48.0,
-    "road": 23.66,
-    "water": 8.52,
-    "slope": 8.9,
-    "lat": 38.8784,
-    "lon": -4.9022
-  },
-  {
-    "cell_id": 1280,
-    "place": "Abenójar, Ciudad Real",
-    "role": "Corridor",
-    "Region": "Abenójar, Ciudad Real [#1280]",
-    "suitability": 74.1,
-    "rabbit": 0.65,
-    "shrub": 36.0,
-    "road": 24.29,
-    "water": 11.1,
-    "slope": 7.4,
-    "lat": 38.7934,
-    "lon": -4.5545
-  },
-  {
-    "cell_id": 1956,
-    "place": "Montizón, Jaén",
-    "role": "Corridor",
-    "Region": "Montizón, Jaén [#1956]",
-    "suitability": 73.5,
-    "rabbit": 0.98,
+    "Region": "Helechosa de los Montes, Badajoz [#1108]",
+    "suitability": 82.7,
+    "rabbit": 2.02,
     "shrub": 44.0,
-    "road": 21.18,
-    "water": 13.02,
-    "slope": 15.1,
-    "lat": 38.353,
-    "lon": -3.1717
-  },
-  {
-    "cell_id": 1041,
-    "place": "El Viso (Pedroches), Córdoba",
-    "role": "Corridor",
-    "Region": "El Viso (Pedroches), Córdoba [#1041]",
-    "suitability": 72.2,
-    "rabbit": 0.67,
-    "shrub": 16.0,
-    "road": 39.93,
-    "water": 6.99,
-    "slope": 6.8,
-    "lat": 38.6063,
-    "lon": -5.0098
-  },
-  {
-    "cell_id": 777,
-    "place": "Los Alcornocales, Cádiz",
-    "role": "New Sanctuary",
-    "Region": "Los Alcornocales, Cádiz [#777]",
-    "suitability": 72.0,
-    "rabbit": 1.2,
-    "shrub": 20.0,
-    "road": 25.06,
-    "water": 8.64,
-    "slope": 15.9,
-    "lat": 36.6163,
-    "lon": -5.4041
-  },
-  {
-    "cell_id": 2002,
-    "place": "Huesa (Cazorla Sur), Jaén",
-    "role": "New Sanctuary",
-    "Region": "Huesa (Cazorla Sur), Jaén [#2002]",
-    "suitability": 70.9,
-    "rabbit": 1.0,
-    "shrub": 68.0,
-    "road": 22.68,
-    "water": 11.83,
-    "slope": 9.7,
-    "lat": 37.6321,
-    "lon": -3.0567
-  },
-  {
-    "cell_id": 1044,
-    "place": "Garlitos, Badajoz",
-    "role": "Corridor",
-    "Region": "Garlitos, Badajoz [#1044]",
-    "suitability": 70.2,
-    "rabbit": 1.13,
-    "shrub": 32.0,
-    "road": 23.92,
-    "water": 3.66,
-    "slope": 6.5,
-    "lat": 38.8764,
-    "lon": -5.0174
+    "road": 13.43,
+    "water": 0.31,
+    "slope": 7.2,
+    "lat": 39.3287,
+    "lon": -4.9143
   },
   {
     "cell_id": 1221,
     "place": "Almadenejos, Ciudad Real",
     "role": "Corridor",
     "Region": "Almadenejos, Ciudad Real [#1221]",
-    "suitability": 69.8,
-    "rabbit": 0.82,
+    "suitability": 80.4,
+    "rabbit": 2.5,
     "shrub": 28.0,
     "road": 27.85,
     "water": 8.5,
@@ -710,12 +598,96 @@
     "lon": -4.6696
   },
   {
+    "cell_id": 2002,
+    "place": "Huesa (Cazorla Sur), Jaén",
+    "role": "New Sanctuary",
+    "Region": "Huesa (Cazorla Sur), Jaén [#2002]",
+    "suitability": 78.6,
+    "rabbit": 1.75,
+    "shrub": 68.0,
+    "road": 22.68,
+    "water": 11.83,
+    "slope": 9.7,
+    "lat": 37.6321,
+    "lon": -3.0567
+  },
+  {
+    "cell_id": 1103,
+    "place": "Chillón, Ciudad Real",
+    "role": "Corridor",
+    "Region": "Chillón, Ciudad Real [#1103]",
+    "suitability": 78.2,
+    "rabbit": 2.05,
+    "shrub": 48.0,
+    "road": 23.66,
+    "water": 8.52,
+    "slope": 8.9,
+    "lat": 38.8784,
+    "lon": -4.9022
+  },
+  {
+    "cell_id": 1044,
+    "place": "Garlitos, Badajoz",
+    "role": "Corridor",
+    "Region": "Garlitos, Badajoz [#1044]",
+    "suitability": 77.9,
+    "rabbit": 2.79,
+    "shrub": 32.0,
+    "road": 23.92,
+    "water": 3.66,
+    "slope": 6.5,
+    "lat": 38.8764,
+    "lon": -5.0174
+  },
+  {
+    "cell_id": 1956,
+    "place": "Montizón, Jaén",
+    "role": "Corridor",
+    "Region": "Montizón, Jaén [#1956]",
+    "suitability": 77.7,
+    "rabbit": 1.63,
+    "shrub": 44.0,
+    "road": 21.18,
+    "water": 13.02,
+    "slope": 15.1,
+    "lat": 38.353,
+    "lon": -3.1717
+  },
+  {
+    "cell_id": 1280,
+    "place": "Abenójar, Ciudad Real",
+    "role": "Corridor",
+    "Region": "Abenójar, Ciudad Real [#1280]",
+    "suitability": 76.6,
+    "rabbit": 2.24,
+    "shrub": 36.0,
+    "road": 24.29,
+    "water": 11.1,
+    "slope": 7.4,
+    "lat": 38.7934,
+    "lon": -4.5545
+  },
+  {
+    "cell_id": 777,
+    "place": "Los Alcornocales, Cádiz",
+    "role": "New Sanctuary",
+    "Region": "Los Alcornocales, Cádiz [#777]",
+    "suitability": 76.1,
+    "rabbit": 1.62,
+    "shrub": 20.0,
+    "road": 25.06,
+    "water": 8.64,
+    "slope": 15.9,
+    "lat": 36.6163,
+    "lon": -5.4041
+  },
+  {
     "cell_id": 1776,
     "place": "Sierra Arana, Granada",
     "role": "Pilot Zone",
     "Region": "Sierra Arana, Granada [#1776]",
-    "suitability": 66.4,
-    "rabbit": 0.96,
+    "suitability": 75.9,
+    "rabbit": 1.45,
     "shrub": 68.0,
     "road": 13.61,
     "water": 7.26,
@@ -724,12 +696,26 @@
     "lon": -3.5064
   },
   {
+    "cell_id": 1041,
+    "place": "El Viso (Pedroches), Córdoba",
+    "role": "Corridor",
+    "Region": "El Viso (Pedroches), Córdoba [#1041]",
+    "suitability": 75.4,
+    "rabbit": 2.44,
+    "shrub": 16.0,
+    "road": 39.93,
+    "water": 6.99,
+    "slope": 6.8,
+    "lat": 38.6063,
+    "lon": -5.0098
+  },
+  {
     "cell_id": 2446,
     "place": "Serranía de Cuenca, CLM",
     "role": "Marginal",
     "Region": "Serranía de Cuenca, CLM [#2446]",
-    "suitability": 59.7,
-    "rabbit": 1.26,
+    "suitability": 61.2,
+    "rabbit": 1.37,
     "shrub": 24.0,
     "road": 22.11,
     "water": 7.45,
@@ -738,26 +724,12 @@
     "lon": -2.0007
   },
   {
-    "cell_id": 1646,
-    "place": "Sierra de Guadarrama, Madrid",
-    "role": "Road Risk",
-    "Region": "Sierra de Guadarrama, Madrid [#1646]",
-    "suitability": 58.8,
-    "rabbit": 1.14,
-    "shrub": 36.0,
-    "road": 6.88,
-    "water": 6.23,
-    "slope": 8.1,
-    "lat": 40.7826,
-    "lon": -3.8889
-  },
-  {
     "cell_id": 1504,
     "place": "Andújar (Norte), Jaén",
     "role": "Corridor",
     "Region": "Andújar (Norte), Jaén [#1504]",
-    "suitability": 51.1,
-    "rabbit": 1.03,
+    "suitability": 58.8,
+    "rabbit": 2.63,
     "shrub": 48.0,
     "road": 20.97,
     "water": 9.24,
@@ -766,26 +738,26 @@
     "lon": -4.0858
   },
   {
-    "cell_id": 998,
-    "place": "Sierra de Gredos & Tiétar, Ávila",
-    "role": "Potential",
-    "Region": "Sierra de Gredos & Tiétar, Ávila [#998]",
-    "suitability": 49.2,
-    "rabbit": 1.2,
-    "shrub": 28.0,
-    "road": 14.31,
-    "water": 1.84,
-    "slope": 3.7,
-    "lat": 40.045,
-    "lon": -5.1686
+    "cell_id": 1646,
+    "place": "Sierra de Guadarrama, Madrid",
+    "role": "Road Risk",
+    "Region": "Sierra de Guadarrama, Madrid [#1646]",
+    "suitability": 57.6,
+    "rabbit": 1.35,
+    "shrub": 36.0,
+    "road": 6.88,
+    "water": 6.23,
+    "slope": 8.1,
+    "lat": 40.7826,
+    "lon": -3.8889
   },
   {
     "cell_id": 153,
     "place": "Sierra de San Pedro, Cáceres",
     "role": "Potential",
     "Region": "Sierra de San Pedro, Cáceres [#153]",
-    "suitability": 48.8,
-    "rabbit": 1.25,
+    "suitability": 54.8,
+    "rabbit": 1.95,
     "shrub": 36.0,
     "road": 15.91,
     "water": 5.62,
@@ -794,12 +766,40 @@
     "lon": -6.7678
   },
   {
+    "cell_id": 998,
+    "place": "Sierra de Gredos & Tiétar, Ávila",
+    "role": "Potential",
+    "Region": "Sierra de Gredos & Tiétar, Ávila [#998]",
+    "suitability": 54.3,
+    "rabbit": 1.73,
+    "shrub": 28.0,
+    "road": 14.31,
+    "water": 1.84,
+    "slope": 3.7,
+    "lat": 40.045,
+    "lon": -5.1686
+  },
+  {
+    "cell_id": 2057,
+    "place": "Pozo Alcón (Cazorla), Jaén",
+    "role": "New Sanctuary",
+    "Region": "Pozo Alcón (Cazorla), Jaén [#2057]",
+    "suitability": 50.6,
+    "rabbit": 1.12,
+    "shrub": 28.0,
+    "road": 34.92,
+    "water": 3.52,
+    "slope": 20.3,
+    "lat": 37.8124,
+    "lon": -2.9432
+  },
+  {
     "cell_id": 554,
     "place": "Abadía (Ambroz), Cáceres",
     "role": "Corridor",
     "Region": "Abadía (Ambroz), Cáceres [#554]",
-    "suitability": 47.7,
-    "rabbit": 1.02,
+    "suitability": 43.4,
+    "rabbit": 1.48,
     "shrub": 24.0,
     "road": 7.92,
     "water": 6.43,
@@ -812,7 +812,7 @@
     "place": "Tomelloso (La Mancha), Ciudad Real",
     "role": "Unsuitable",
     "Region": "Tomelloso (La Mancha), Ciudad Real [#2126]",
-    "suitability": 11.1,
+    "suitability": 9.7,
     "rabbit": 1.23,
     "shrub": 0.0,
     "road": 8.94,
@@ -1297,18 +1297,18 @@
         sdmMapFrame.src = 'figures/acto4_mapa_interactivo_cuadriculas_sdm_official_en.html';
         sdmMapBtn.setAttribute('onclick', "window.open('figures/acto4_mapa_interactivo_cuadriculas_sdm_official_en.html', '_blank')");
         sdmMapFooter.innerHTML = '<strong>Interactive GIS Explorer (Model A):</strong> Precomputed predictions from the 9-feature Random Forest trained strictly on official CORINE 2018, Natural Earth, and Copernicus DEM layers (no rabbit heuristic).';
-        takeaway.textContent = 'Strictly official datasets (Model A, ROC-AUC = 0.8025) outperform the theoretical rabbit heuristic (Model B, 0.7775) once full Copernicus DEM topography is included.';
+        takeaway.textContent = 'Strictly official datasets already predict lynx habitat reliably (Test ROC-AUC = 0.8025, Spatial CV = 0.7689), while adding prey availability (Model B) raises Test ROC-AUC to 0.8264.';
         switchRankingSource('official');
       } else {
         bodyEl.innerHTML = `
           <p><strong>Model B (+ Theoretical Rabbit Capacity):</strong> Trained on five variables per 10×10 km quadrant (theoretical rabbit carrying capacity, Mediterranean shrub cover, distance to major roads, distance to permanent water, and terrain slope) with a binary target (<code>1</code> = confirmed GBIF sighting since 2005; <code>0</code> = background cell).</p>
-          <p>On held-out quadrants, Model B reaches <strong>Test ROC-AUC = 0.7775</strong> (vs. Logistic Regression at <code>0.7247</code>) and <strong>0.7278 ± 0.0493</strong> under 50 km Spatial Block Cross-Validation, while the 9-feature official-data-only Model A reaches <strong>Test ROC-AUC = 0.8025</strong> (Spatial Block CV: <code>0.7689 ± 0.0367</code>).</p>
-          <p>With full Copernicus DEM GLO-90 topography across Spain, TreeSHAP shows terrain slope (<code>0.105</code>) and Mediterranean shrub cover (<code>0.083</code>) drive Model B, while the theoretical rabbit heuristic adds only <code>0.018</code>. This confirms that replacing the heuristic index with a real nationwide field rabbit census would improve predictions.</p>
+          <p>On held-out quadrants, Model B reaches <strong>Test ROC-AUC = 0.8264</strong> (vs. Logistic Regression at <code>0.7870</code>) and <strong>0.7569 ± 0.0530</strong> under 50 km Spatial Block Cross-Validation, while the 9-feature official-data-only Model A reaches <strong>Test ROC-AUC = 0.8025</strong> (Spatial Block CV: <code>0.7689 ± 0.0367</code>).</p>
+          <p>With full Copernicus DEM GLO-90 topography and smooth ecological slope decay, TreeSHAP shows terrain slope (<code>0.101</code>), Mediterranean shrub cover (<code>0.091</code>), and theoretical rabbit capacity (<code>0.088</code>) share top predictive weight. Replacing this theoretical index with a nationwide field rabbit census would make future predictions even stronger.</p>
         `;
-        rocMeta.textContent = 'Test ROC-AUC = 0.7775 (Spatial Block CV: 0.7278)';
+        rocMeta.textContent = 'Test ROC-AUC = 0.8264 (Spatial Block CV: 0.7569)';
         rocImg.src = 'figures/acto4_curva_roc_en.png';
-        rocBtn.setAttribute('onclick', "openLightbox('figures/acto4_curva_roc_en.png', 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve for Model B (Test ROC-AUC = 0.7775, Spatial Block CV = 0.7278).')");
-        rocFooter.textContent = 'Across held-out 50 km spatial blocks, Model B achieves Test ROC-AUC = 0.7775 (Spatial Block CV = 0.7278), compared with 0.8025 using strictly official CORINE, Natural Earth, and Copernicus DEM layers (Model A).';
+        rocBtn.setAttribute('onclick', "openLightbox('figures/acto4_curva_roc_en.png', 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve for Model B (Test ROC-AUC = 0.8264, Spatial Block CV = 0.7569).')");
+        rocFooter.textContent = 'Across held-out 50 km spatial blocks, Model B achieves Test ROC-AUC = 0.8264 (Spatial Block CV = 0.7569), compared with 0.8025 using strictly official CORINE, Natural Earth, and Copernicus DEM layers (Model A).';
         shapBarImg.src = 'figures/acto4_shap_importance_bar_en.png';
         shapBarBtn.setAttribute('onclick', "openLightbox('figures/acto4_shap_importance_bar_en.png', 'Global Feature Importance (Mean |SHAP|)', 'Ranked mean absolute SHAP values across ecological predictors.')");
         shapBarFooter.textContent = "Rabbit capacity and shrub cover account for over 65% of Model B's predictive weight.";
@@ -1320,7 +1320,7 @@
         sdmMapFrame.src = 'figures/acto4_mapa_interactivo_cuadriculas_sdm_en.html';
         sdmMapBtn.setAttribute('onclick', "window.open('figures/acto4_mapa_interactivo_cuadriculas_sdm_en.html', '_blank')");
         sdmMapFooter.innerHTML = '<strong>Interactive GIS Explorer:</strong> Peninsular Spain divided into 10×10 km quadrants (1,344 cells). Hover over any cell to inspect its variables and Random Forest suitability. Switch between Model A (100% official layers) and Model B (+ theoretical rabbit heuristic) using the model buttons above.';
-        takeaway.textContent = 'Using strictly official CORINE, Natural Earth, and Copernicus DEM layers (Model A, 9 features) achieves Test ROC-AUC = 0.8025 (Spatial CV = 0.7689), outperforming the 5-feature theoretical rabbit heuristic Model B (0.7775). This shows that real terrain relief and land cover outperform heuristic prey proxies in the absence of a national rabbit field census.';
+        takeaway.textContent = 'Using strictly official CORINE, Natural Earth, and Copernicus DEM layers (Model A, 9 features) already reaches Test ROC-AUC = 0.8025 (Spatial CV = 0.7689). Adding the theoretical rabbit carrying-capacity heuristic (Model B, 5 features) raises Test ROC-AUC to 0.8264, showing how strongly prey availability improves habitat discrimination.';
         switchRankingSource('heuristic');
       }
     }
