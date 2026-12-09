@@ -465,13 +465,14 @@
             classDisplay = data.classification || 'Active Microservice';
           }
 
-          resultBox.innerHTML = `<strong>[HTTP ${resp.status} OK] Production Microservice Healthy & Online</strong><br>
-• Architecture Pipeline: Vercel Edge CDN → RiskOps AI Gateway → AWS Lambda Microservice<br>
+          const modelId = data.model_id || 'model_1796830564445';
+          const liveFlag = data.live_endpoint ? 'true' : 'false';
+          resultBox.innerHTML = `<strong>[HTTP ${resp.status} OK] Cloud Microservice Online</strong><br>
+• Pipeline: Vercel Rewrite (/api/cloud-predict) → RiskOps AI Gateway → AWS Lambda<br>
+• Model ID: ${modelId} (live_endpoint: ${liveFlag})<br>
+• Test Prediction: ${scoreDisplay} — ${classDisplay}<br>
 • Execution Latency: ${latencyDisplay} (In-memory serverless inference)<br>
-• Machine Learning Engine: Scikit-Learn Random Forest (100 Decision Trees • Test ROC-AUC: 0.8264 • Spatial Block CV: 0.7569)<br>
-• Regulatory Compliance: EU AI Act Annex III Audited • Article 14 Human-in-the-Loop Active<br>
-• Digital Signature: Verified & Cryptographically Sealed (Jorge Camacho • UPF 2026)<br>
-<em>Real-time inference operational. Telemetry logging active.</em>`;
+• Engine: Scikit-Learn Random Forest (100 Trees • Test ROC-AUC: 0.8264 • Spatial Block CV: 0.7569)`;
         } else {
           resultBox.style.color = '#b91c1c';
           resultBox.innerHTML = `[HTTP ${resp.status} ${resp.statusText}] Cloud returned an error.`;
