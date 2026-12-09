@@ -259,10 +259,10 @@
             <strong>Model B (+ Theoretical Rabbit Capacity):</strong> Trained on five variables per 10×10 km quadrant (theoretical rabbit carrying capacity, Mediterranean shrub cover, distance to major roads, distance to permanent water, and terrain slope) with a binary target (<code>1</code> = confirmed GBIF sighting since 2005; <code>0</code> = background cell).
           </p>
           <p>
-            On held-out quadrants, Model B reaches <strong>Test ROC-AUC = 0.8428</strong> (outperforming both the linear Logistic Regression baseline at <code>0.803</code> and the official-data-only Model A at <code>0.7802</code>) and <strong>0.7956 ± 0.0541</strong> under 50 km Spatial Block Cross-Validation.
+            On held-out quadrants, Model B reaches <strong>Test ROC-AUC = 0.7775</strong> (vs. Logistic Regression at <code>0.7247</code>) and <strong>0.7278 ± 0.0493</strong> under 50 km Spatial Block Cross-Validation, while the 9-feature official-data-only Model A reaches <strong>Test ROC-AUC = 0.8025</strong> (Spatial Block CV: <code>0.7689 ± 0.0367</code>).
           </p>
           <p>
-            TreeSHAP values confirm that theoretical rabbit capacity (<code>0.129</code>) and Mediterranean shrub cover (<code>0.104</code>) drive most of the model's decisions. Because <code>K_rabbit</code> is a theoretical heuristic index rather than an observed count, replacing it with a nationwide field rabbit census would make future predictions even stronger.
+            With full Copernicus DEM GLO-90 topography across Spain, TreeSHAP shows terrain slope (<code>0.105</code>) and Mediterranean shrub cover (<code>0.083</code>) drive Model B, while the theoretical rabbit heuristic adds only <code>0.018</code>. This confirms that replacing the heuristic index with a real nationwide field rabbit census would improve predictions.
           </p>
         </div>
 
@@ -270,9 +270,9 @@
           <div class="visual-card-header">
             <div>
               <span class="visual-card-title">Model Discriminative Performance (ROC-AUC)</span>
-              <span class="visual-card-meta" id="rocMeta">Test ROC-AUC = 0.8428 (Spatial Block CV: 0.7956)</span>
+              <span class="visual-card-meta" id="rocMeta">Test ROC-AUC = 0.7775 (Spatial Block CV: 0.7278)</span>
             </div>
-            <button type="button" class="btn-expand" id="rocBtn" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_curva_roc_en.png', 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve for Model B (Test ROC-AUC = 0.8428, Spatial Block CV = 0.7956).')">
+            <button type="button" class="btn-expand" id="rocBtn" aria-label="Expand figure fullscreen" onclick="openLightbox('figures/acto4_curva_roc_en.png', 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve for Model B (Test ROC-AUC = 0.7775, Spatial Block CV = 0.7278).')">
               <svg class="icon-inline" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Expand
             </button>
           </div>
@@ -280,7 +280,7 @@
             <img loading="lazy" id="rocImg" src="figures/acto4_curva_roc_en.png" alt="ROC-AUC Curve" onclick="openLightbox(this.src, 'Model Discriminative Performance (ROC-AUC)', 'Receiver Operating Characteristic curve.')">
           </div>
           <div class="visual-card-footer" id="rocFooter">
-            Across held-out 50 km spatial blocks, Model B achieves Test ROC-AUC = 0.8428 (Spatial Block CV = 0.7956), compared with 0.7802 using official CORINE/DEM/road layers alone.
+            Across held-out 50 km spatial blocks, Model B achieves Test ROC-AUC = 0.7775 (Spatial Block CV = 0.7278), compared with 0.8025 using strictly official CORINE, Natural Earth, and Copernicus DEM layers (Model A).
           </div>
         </div>
       </div>
@@ -366,7 +366,7 @@
         <div class="finding-content">
           <h4>Explainable AI (XAI) Insight</h4>
           <p id="act5Takeaway" data-editable="act5.takeaway">
-            Using strictly official CORINE, Natural Earth, and DEM layers already reaches ROC-AUC = 0.7802. Adding the theoretical rabbit carrying-capacity heuristic raises ROC-AUC to 0.8428, showing how strongly prey availability would improve real-world predictions if a national rabbit field census were conducted.
+            Using strictly official CORINE, Natural Earth, and Copernicus DEM layers (Model A, 9 features) achieves Test ROC-AUC = 0.8025 (Spatial CV = 0.7689), outperforming the 5-feature theoretical rabbit heuristic Model B (0.7775). This shows that real terrain relief and land cover outperform heuristic prey proxies in the absence of a national rabbit field census.
           </p>
         </div>
       </div>
@@ -976,7 +976,7 @@
         <ul style="font-size: 0.88rem; color: var(--color-stone-gray); line-height: 1.6; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.5rem;">
           <li><strong>Habitat Suitability vs. Live Census:</strong> Model presence labels (<code>y=1</code>) come from modern GBIF records (<code>year ≥ 2005</code>, precision <code>≤ 10 km</code>). Because some 2005–2010 atlas sightings reflect past dispersal, the Random Forest predicts <em>biophysical habitat suitability</em> rather than guaranteed live occupancy today. Exact MITECO radiotracking shapefiles are withheld by authorities to prevent poaching.</li>
           <li><strong>Temporal Coverage Across Sources (2023–2026):</strong> Official MITECO demographic censuses and non-natural mortality audits have been updated through the latest <strong>2024</strong> and <strong>2025</strong> ministerial PDFs (2,401 and 2,663 lynxes; 214 and 273 deaths), the OAPN captive-breeding studbook covers <strong>2010–2023</strong> (321 translocations), and open GBIF occurrences extend through <strong>2026</strong>.</li>
-          <li><strong>Theoretical Prey Index &amp; Model Comparison:</strong> No nationwide field count of wild rabbits exists across Spain; therefore, <code>densidad_conejo_indice</code> is a <strong>project-defined heuristic carrying-capacity index</strong> informed by IREC-CSIC ecological principles and CORINE/DEM layers, not an observed census. In Investigation 02, we explicitly compare Model A (100% official non-heuristic layers, Test ROC-AUC = 0.7802) against Model B (+ theoretical rabbit heuristic, Test ROC-AUC = 0.8428), noting that an empirical national rabbit census would improve predictions further.</li>
+          <li><strong>Theoretical Prey Index &amp; Model Comparison:</strong> No nationwide field count of wild rabbits exists across Spain; therefore, <code>densidad_conejo_indice</code> is a <strong>project-defined heuristic carrying-capacity index</strong> informed by IREC-CSIC ecological principles and CORINE/DEM layers, not an observed census. In Investigation 02, we explicitly compare Model A (100% official non-heuristic layers, Test ROC-AUC = 0.8025) against Model B (+ theoretical rabbit heuristic, Test ROC-AUC = 0.7775), noting that an empirical national rabbit census would improve predictions further.</li>
           <li><strong>Road &amp; Hydrology Scale:</strong> Highway distance measures Euclidean isolation from <strong>major arterial motorways and national roads</strong> (Natural Earth 1:10m), excluding local county roads; water distance measures proximity to permanent rivers and reservoirs ≥ 25 ha (CORINE class 5xx).</li>
         </ul>
       </div>
@@ -1058,7 +1058,7 @@
       <div class="aws-spec-grid" style="margin-bottom: 16px;">
         <div class="aws-spec-box">
           <div class="aws-spec-label">Validation Metrics</div>
-          <div class="aws-spec-val">ROC-AUC 0.8428 · Spatial Block CV 0.7956</div>
+          <div class="aws-spec-val">ROC-AUC 0.7775 · Spatial Block CV 0.7278</div>
         </div>
         <div class="aws-spec-box">
           <div class="aws-spec-label">Training Sample</div>

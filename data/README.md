@@ -100,7 +100,7 @@ GitHub enforces a 100 MB per-file limit, so the following raw archives are exclu
   - Distance to major roads (`distancia_carreteras_km`) and water (`distancia_agua_km`): minimum Euclidean distance from each cell centroid to `ne_10m_roads.shp` and CORINE class `5xx` water bodies (`>= 25 ha`).
   - Topography (`altitud_m`, `pendiente_grados`): nearest Copernicus DEM point to each cell centroid.
   - Rabbit prey index (`densidad_conejo_indice`): theoretical carrying-capacity index (rabbits/ha) calibrated from IREC-CSIC equations (Delibes-Mateos et al., 2008, 2010; Palomares et al., 2001) using cell coordinates, slope, CORINE vegetation mosaic, water distance, and urban footprint.
-- **Model performance:** The 5-feature Random Forest (`densidad_conejo_indice`, `cobertura_matorral_pct`, `distancia_carreteras_km`, `distancia_agua_km`, `pendiente_grados`) achieves `Test ROC-AUC = 0.8428` and `Spatial Block CV = 0.7956 ± 0.0541` across 50 km geographic blocks.
+- **Model performance:** The 5-feature Random Forest (`densidad_conejo_indice`, `cobertura_matorral_pct`, `distancia_carreteras_km`, `distancia_agua_km`, `pendiente_grados`) achieves `Test ROC-AUC = 0.7775` and `Spatial Block CV = 0.7278 ± 0.0493` across 50 km geographic blocks, while the 9-feature official-data-only Model A reaches `Test ROC-AUC = 0.8025` (`Spatial Block CV = 0.7689 ± 0.0367`).
 
 ### `uncolonized_ranking.json`
 
