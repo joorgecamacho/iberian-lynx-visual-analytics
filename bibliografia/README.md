@@ -59,8 +59,12 @@ Roadside ditches and embankments retain stormwater runoff and fresh grass, attra
 
 Across more than 1,600 km of motorways in Castilla-La Mancha (including Montes de Toledo and Sierra Morena), disturbed embankment soil and moisture along moderate slopes increase rabbit warren density directly beside the road surface.
 
-### LIFE LynxConnect / MITECO crossing protocol
+### LIFE LynxConnect / MITECO protocols (local PDFs)
 
-- LIFE LynxConnect / MITECO: *Protocolo de pasos de fauna y conectividad* (pp. 12–14, *stepping stones* roadkill audit protocol).
+- [protocolo_liberaciones_lynxconnect.pdf](./protocolo_liberaciones_lynxconnect.pdf) — Release and translocation field protocol.
+- [protocolo_seleccion_areas_reintroduccion_lynxconnect.pdf](./protocolo_seleccion_areas_reintroduccion_lynxconnect.pdf) — Criteria for selecting and evaluating reintroduction areas.
+- [protocolo_stepping_stones_lynxconnect.pdf](./protocolo_stepping_stones_lynxconnect.pdf) — *Protocolo de pasos de fauna y conectividad* (pp. 12–14, *stepping stones* roadkill audit protocol).
 
 Defines the field criteria used to identify roadkill blackspots where rabbit-rich embankments intersect dispersal corridors and require exclusion fencing or wildlife underpasses.
+
+*(Official MITECO annual census reports and OAPN Ex-Situ breeding bulletins are stored in [../data/raw/pdfs/](../data/raw/pdfs/).)*

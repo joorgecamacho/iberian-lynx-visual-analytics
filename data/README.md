@@ -43,7 +43,7 @@ data/
 - `corine/CLC2018_ES.gpkg`: CORINE Land Cover 2018 GeoPackage (IGN / Copernicus), sampled at 25 sub-points per 10×10 km quadrant in Notebook 05. *(Excluded from Git due to its 3.06 GB file size; see download links below.)*
 - `natural_earth/`: Natural Earth 1:10m country polygons (`ne_10m_admin_0_countries.shp`), major roads (`ne_10m_roads.shp`), and rivers (`ne_10m_rivers_lake_centerlines.shp`).
 - `copernicus_dem_10km_elevations.csv`: Altitude (`altitud_m`) and terrain slope (`pendiente_grados`) matched to each quadrant centroid.
-- `pdfs/`: Official MITECO Iberian lynx annual census reports (`censolinceiberico2023.pdf`, `censolinceiberico2024.pdf`, `censolinceiberico2025.pdf`).
+- `pdfs/`: Official MITECO annual census reports (`censo_lince_iberico_2020_miteco.pdf`, `censolinceiberico2023.pdf`, `censolinceiberico2024.pdf`, `censolinceiberico2025.pdf`) and OAPN Ex-Situ captive-breeding bulletins (`boletin_cria_oapn_2021_miteco.pdf`, `boletin_cria_oapn_2023_miteco.pdf`).
 
 ### Excluded large files (`.gitignore`)
 
