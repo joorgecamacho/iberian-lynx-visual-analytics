@@ -32,7 +32,7 @@ This repository combines a 5-notebook reproducible data analysis pipeline, an in
 ## Web application and cloud inference
 
 - **Frontend:** [index.html](./index.html), [styles.css](./styles.css), and [app.js](./app.js), plus the 18 static and interactive figures in `figures/` and an interactive Model A vs. Model B switcher.
-- **Live inference pipeline:** Slider changes in the scenario simulator send a `POST` request to `/api/cloud-predict`, which [vercel.json](./vercel.json) rewrites to the RiskOps AI gateway (`model_1796470990737`) running `model/lynx_random_forest_model.pkl` on AWS Lambda. Exact TreeSHAP values are precomputed for the seven benchmark presets.
+- **Live inference pipeline:** Slider changes in the scenario simulator send a `POST` request to `/api/cloud-predict`, which [vercel.json](./vercel.json) rewrites to the RiskOps AI gateway (`model_1796830564445`) running `model/lynx_random_forest_model.pkl` on AWS Lambda. Exact TreeSHAP values are precomputed for the seven benchmark presets.
 
 ## Repository structure
 
